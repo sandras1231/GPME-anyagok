@@ -1,0 +1,5027 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hungarian]{babel}
+\usepackage{tikz}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{tocloft}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\jot}{15pt}
+\DeclareMathOperator{\ctg}{ctg}
+
+\usepackage{xcolor}
+
+\usepackage{fancyhdr}
+\usepackage{lastpage} % Page X of Y-hoz
+
+\pagestyle{fancy}
+\fancyhf{}
+
+% --- Fejléc (maradhat, ahogy eddig) ---
+\fancyhead[L]{Analízis II – Gyakorló feladatok}
+\fancyhead[R]{\nouppercase{\rightmark}}
+
+% --- Lábléc (a minta szerint) ---
+\fancyfoot[L]{\today}
+\fancyfoot[R]{Page \thepage\ of \pageref{LastPage}}
+
+% --- Dupla vonalak (minta szerint) ---
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\makeatletter
+\renewcommand{\headrule}{%
+  \hrule \@height 0.4pt \@width\headwidth
+  \vskip 1.5pt%
+  \hrule \@height 0.4pt \@width\headwidth
+  \vskip 1.5pt%
+}
+\renewcommand{\footrule}{%
+  \vskip 1.5pt%
+  \hrule \@height 0.4pt \@width\headwidth
+  \vskip 1.5pt%
+  \hrule \@height 0.4pt \@width\headwidth
+}
+\makeatother
+
+% --- hogy a vonalak ne legyenek rövidek ---
+\setlength{\headwidth}{\textwidth}
+\fancyhfoffset[L]{0pt}
+\fancyhfoffset[R]{0pt}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+
+
+\renewcommand{\contentsname}{Tartalomjegyzék}
+
+% TOC betűk (főcímek és alcímek félkövérrel)
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsubsecfont}{\bfseries}
+
+% Oldalszám ne legyen félkövér (a képen sem az)
+\renewcommand{\cftsecpagefont}{\normalfont}
+\renewcommand{\cftsubsecpagefont}{\normalfont}
+
+% Behúzások a képen látható “lépcsőzéshez”
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.5em}
+
+% Pontozott vezetővonal marad (alapból is az), de így egységes:
+\renewcommand{\cftdotsep}{1}
+
+\geometry{margin=2.5cm}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+
+\vspace*{3cm}
+
+{\LARGE Analízis II. gyakorló feladatok}
+
+\vfill
+
+% Dekorációs vonalak – balrább tolva
+\begin{tikzpicture}[remember picture,overlay]
+\draw[gray!60, line width=1pt] (3,-2) -- (11,6);
+\draw[gray!60, line width=0.8pt] (3.3,-2) -- (11.3,6);
+\draw[gray!40, line width=0.6pt] (3.6,-2) -- (11.6,6);
+\draw[gray!40, line width=0.5pt] (3.9,-2) -- (11.9,6);
+\end{tikzpicture}
+
+\vfill
+
+{\small Szerzők: Erdei Balázs, Irinyi István, Mezei Benedek}
+
+\vspace{1cm}
+
+\end{titlepage}
+
+\clearpage
+\tableofcontents
+\clearpage
+
+\section{Bevezető}
+{\large
+Ezen dokumentum elsődleges célja az, hogy az analízis II tantárgy gyakorlati anyagát követve ahhoz gyakorló feladatokat, tippeket adva segítse a tanulást. A dokumentum kifejezetten bizonyításokat nem tartalmaz, kizárólag számolásokat. Fontos, hogy az alcímek azokat az anyagokat és abban a sorrendben tartalmazzák, ahogy azt mi, a 2024/25-ös évfolyam, tanultuk, így ezzel kapcsolatban lehetnek változások.
+
+
+\noindentÉrdemes a feladatokkal sorrendben haladni, próbáltuk nehézség szerint növekvő sorba tenni a példákat. Elméletileg minden fontos feladatra van példa az órákról. Amennyiben kérdésetek van bármelyik feladattal kapcsolatban nyugodtan keressetek minket Messengeren vagy az alábbi \href{https://www.youtube.com/watch?v=dQw4w9WgXcQ}{\textbf{\textit{linken}}}.
+
+\noindent Sok sikert mindenkinek a felészüléshez!}
+\clearpage
+
+\section{Alapintegrálok}
+
+Ezen feladatok célja, hogy minden gyakran használt alap integrálási azonosságra példát adjon.
+
+\subsection*{Feladatok}
+{\large
+\begin{enumerate}
+\item  \[ \int \frac{\pi^x}{e^x}\,dx \]
+\item  \[ \int \frac{1}{x^2-1}\,dx \]
+\item  \[ \int \frac{1}{\sqrt{4-4x^2}}\,dx \]
+\item  \[\int \frac{1-x^2}{1-x^4}\,dx \]
+\item \[
+\int \left(\sqrt[2026]{\pi}\right)^x\,dx
+\]
+
+\item \[
+\int \frac{2026}{x^{2}-2025}\,dx.
+\]
+
+\end{enumerate}
+}
+\subsection*{Megoldások}
+
+\begin{enumerate}
+\item
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{\pi^x}{e^x}\,dx
+&= \int \left(\frac{\pi}{e}\right)^x dx \\
+&= \int a^x dx \\
+&= \left[\frac{a^x}{\ln a}\right] \\
+&= \left[\frac{\left(\frac{\pi}{e}\right)^x}{\ln\left(\frac{\pi}{e}\right)}\right] \\
+&= \boxed{\left[\frac{\left(\frac{\pi}{e}\right)^x}{\ln(\pi)-1}\right] + C}
+\end{align*}
+
+\item 
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{x^2-1}\,dx
+&= \int \frac{1}{(x-1)(x+1)}\,dx \\
+&= \int \frac{1}{(x-x_1)(x-x_2)}\,dx \\
+&= \frac{1}{x_1-x_2}\left[\ln\left|\frac{x-x_1}{x-x_2}\right|\right] \\
+&= \frac{1}{1-(-1)}\left[\ln\left|\frac{x-1}{x+1}\right|\right] \\
+&= \boxed{\frac{1}{2}\left[\ln\left|\frac{x-1}{x+1}\right|\right] + C}
+\end{align*}
+
+\item 
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{\sqrt{4-4x^2}}\,dx
+&= \int \frac{1}{\sqrt{4}\sqrt{1-x^2}}\,dx \\
+&= \int \frac{1}{2\sqrt{1-x^2}}\,dx \\
+&= \frac{1}{2}\int \frac{1}{\sqrt{1-x^2}}\,dx \\
+&= \boxed{\frac{1}{2}\left[\arcsin x\right] + C}
+\end{align*}
+
+\item 
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1-x^2}{1-x^4}\,dx
+&= \int \frac{1-x^2}{(1+x^2)(1-x^2)}\,dx \\
+&= \int \frac{1}{1+x^2}\,dx \\
+&= \boxed{\left[\arctan x\right] + C}
+\end{align*}
+
+\item 
+
+\[
+\int \left(\sqrt[2026]{\pi}\right)^x dx
+= \int \pi^{\frac{x}{2026}} dx
+\]
+
+\[
+= \frac{\pi^{\frac{x}{2026}}}
+{\ln\!\left(\pi^{\frac{1}{2026}}\right)} + C
+= \boxed{\frac{2026}{\ln \pi}\,\pi^{\frac{x}{2026}} + C}
+\]
+
+\item 
+
+\[
+\int \frac{2026}{x^{2}-2025}\,dx
+= \int \frac{2026}{(x-45)(x+45)}\,dx
+\]
+
+\[
+= \frac{2026}{90}\int\left(\frac{1}{x-45}-\frac{1}{x+45}\right)dx
+\]
+
+\[
+=\boxed{\frac{2026}{90}\ln\left|\frac{x-45}{x+45}\right|+C}
+\]
+
+\end{enumerate}
+\clearpage
+
+\section{Integrálhelyettesítés I}
+
+Ennek a témának a fő tananyaga a $\frac{f'}{f}$ alakú függvényeknek a felismerése.
+Gyakran használt eszköz a törtek bővítése, amikor magasabb hatványú $x$-ek szerepelnek
+a nevezőben. Külön polinomokra azonban később lesznek példák.
+
+\subsection*{Feladatok}
+{\large
+\begin{enumerate}
+\item  \[\int \frac{1}{x\ln x}\,dx \]
+\item  \[\int \frac{1}{x+\sqrt{x}}\,dx \]
+\end{enumerate}
+}
+
+\clearpage
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{x\ln x}\,dx
+&= \int \frac{1}{\ln x}\cdot \frac{1}{x}\,dx \\
+&= \int \frac{f'}{f}\,dx \\
+&= \left[\ln|f|\right] \\
+&= \boxed{\left[\ln|\ln x|\right] + C}
+\end{align*}
+
+\item
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{x+\sqrt{x}}\,dx
+&= \int \frac{1}{\sqrt{x}(\sqrt{x}+1)}\,dx \\
+&= \int \frac{1/\sqrt{x}}{\sqrt{x}+1}\,dx \\
+&= \int \frac{1}{2\sqrt{x}}\cdot \frac{2}{\sqrt{x}+1}\,dx \\
+&= 2\int \frac{1}{\sqrt{x}+1}\cdot \frac{1}{2\sqrt{x}}\,dx \\
+&= 2\int \frac{f'}{f}\,dx \\
+&= 2\left[\ln|f|\right] \\
+&= \boxed{2\left[\ln|\sqrt{x}+1|\right] + C}
+\end{align*}
+\end{enumerate}
+\clearpage
+
+\section{Parciális integrálás}
+
+Ez a rész bár már ismerős lehet középiskolából, elég fontos, hogy tudjuk,
+de főleg, hogy ne számoljuk el.
+
+A képlet
+\[
+\int f g' = [f g] - \int f' g
+\]
+így igazából azt kell eldöntenünk, melyiket szeretnénk a szorzatból integrálni
+és melyiket deriválni.
+
+A legegyszerűbb, ha a deriválásra kiválasztottat egyből beírjuk a zárójelbe,
+majd a deriváltját az integrálba. Ezt követően az integrálásra szántat
+integráljuk, majd mindkét helyre beírjuk.
+
+Ha szeretnétek gyakorolni még a parciális integrálást, nyugodtan
+szorozzatok össze egy exponenciális vagy egy trigonometrikus függvényt
+$x$ valamely hatványával. Például:
+
+\[
+x^n e^{cx}, \qquad
+x^n a^{cx}, \qquad
+x^n \ln(cx), \qquad
+x^n \arcsin x, \qquad
+x^n \arctan(cx),
+\]
+\[
+x^n \sin(cx), \qquad
+x^n \cos(cx),
+\]
+
+a bátrabbak pedig próbálkozhatnak hiperbolikus függvényekkel is, például:
+
+\[
+x^n \sinh(cx), \qquad
+x^n \cosh(cx).
+\]
+
+\subsection*{Feladatok}
+{\large
+\begin{enumerate}
+\item  \[ \int \frac{\ln x}{x^2}\,dx \]
+\item  \[ \int \left(\frac{\ln x}{x}\right)^2 dx \]
+\end{enumerate}
+}
+\subsection*{Megoldások}
+\begin{enumerate}
+    \item 
+    \setcounter{equation}{0}
+\begin{align*}
+\int \frac{\ln x}{x^2}\,dx
+&= \int \ln x\cdot \frac{1}{x^2}\,dx \\
+&= \left[\ln x\left(-\frac{1}{x}\right)\right]-\int \frac{1}{x}\left(-\frac{1}{x}\right)\,dx \\
+&= \left[\ln x\left(-\frac{1}{x}\right)\right]+\int \frac{1}{x^2}\,dx \\
+&= \boxed{\left[\ln x\left(-\frac{1}{x}\right)\right]+\left[-\frac{1}{x}\right]+C}
+\end{align*}
+
+    \item 
+    \setcounter{equation}{0}
+\begin{align*}
+\int \left(\frac{\ln x}{x}\right)^2\,dx
+&= \int (\ln x)^2\cdot \frac{1}{x^2}\,dx \\
+&= \left[(\ln x)^2\left(-\frac{1}{x}\right)\right]-\int 2\ln x\cdot \frac{1}{x}\left(-\frac{1}{x}\right)\,dx \\
+&= \left[-\frac{(\ln x)^2}{x}\right]+2\int \frac{\ln x}{x^2}\,dx
+\end{align*}
+\begin{align*}
+    \noindent\textit{= Első feladat alapján =}
+\end{align*}
+
+
+\begin{align*}
+&=\boxed{\left[-\frac{(\ln x)^2}{x}\right]+2\left\{\left[\ln x\left(-\frac{1}{x}\right)\right]+\left[-\frac{1}{x}\right]\right\}+C}
+\end{align*}
+
+\end{enumerate}
+\clearpage
+
+\section{Integrálhelyettesítés II}
+
+Na itt kezdődik a móka. Aranyszabály ezeknél a feladatoknál, hogy feltesszük magunknak a kérdést: \textit{Tudunk-e úgy helyettesíteni valamit, hogy annak a deriváltjának reciprokával beszorozva eltűnjön valami?}
+
+\subsection*{Feladatok}
+{\large
+\begin{enumerate}
+\item 
+\[ 
+\int \frac{x^2}{\sqrt{x^3-1}}\,dx 
+\]
+\item \[ \int \frac{1}{e^x-e^{-x}}\,dx \]
+\end{enumerate}
+}
+\subsection*{Megoldások}
+\begin{enumerate}
+\item 
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{x^2}{\sqrt{x^3-1}}\,dx
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.34\textwidth}\centering
+\textbf{Helyettesítés}\par\medskip
+\[
+\begin{aligned}
+u &= x^3-1 \\
+du &= 3x^2\,dx \\
+\frac{1}{3x^2}\,du &= dx
+\end{aligned}
+\]
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+&= \int \frac{x^2}{\sqrt{u}}\cdot \frac{1}{3x^2}\,du \\
+&= \frac{1}{3}\int u^{-\frac{1}{2}}\,du \\
+&= \frac{1}{3}\left[\frac{\sqrt{u}}{\frac{1}{2}}\right] \\
+&= \frac{2}{3}\sqrt{u} \\
+&= \boxed{\frac{2}{3}\sqrt{x^3-1}+C}
+\end{align*}
+\clearpage
+\item 
+    \setcounter{equation}{0}
+\begin{align*}
+\int \frac{e^x}{e^x-e^{-x}}\,dx
+&= \int \frac{e^x}{e^x-e^{-x}}\cdot \frac{e^x}{e^x}\,dx \\
+&= \int \frac{e^x}{(e^x)^2-1}\,e^x\,dx
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.38\textwidth}\centering
+\textbf{Helyettesítés}\par\medskip
+\[
+\begin{aligned}
+u &= e^x \\
+du &= e^x\,dx \\
+\frac{1}{e^x}\,du &= dx
+\end{aligned}
+\]
+A számlálóban direkt nem szorzunk be az $e^x$-el mert a helyettesítés közben a deriválttal való osztásnál kiesik
+\end{minipage}}
+\hspace{1.2cm}
+\end{center}
+
+\begin{align*}
+\int \frac{u}{u^2-1}\,du
+&= \frac{1}{2}\int \frac{2u}{u^2-1}\,du \\
+&= \frac{1}{2}\left[\ln\left(u^2-1\right)\right] \\
+&= \boxed{\frac{1}{2}\left[\ln\left(e^{2x}-1\right)\right]+C}
+\end{align*}
+
+\end{enumerate}
+\clearpage
+
+\section{Trigonometrikus függvények integrálása}
+
+A középiskolás trigonometrikus azonosságait ha nem felejtettük el és alkalmazzuk az aranyszabályt az integrálhelyettesítés II.-ből akkor ezeknek a feladatok nem okozhatnak problémát.
+
+\subsection*{Feladatok}
+
+\begin{enumerate}
+\item 
+
+\[
+\int \frac{\cos^2(x)}{1-\sin(x)}\,dx
+\]
+
+\item 
+    \[
+\int \frac{\sin(2x)}{1+\cos^4(x)}\,dx
+\]
+
+\item 
+
+\[
+\int \frac{\sin(\tan(x))}{\cos^2(x)}\,dx
+\]
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+
+\begin{enumerate}
+\item 
+
+\begin{align*}
+\int \frac{\cos^2(x)}{1-\sin(x)}\,dx
+&= \int \frac{1-\sin^2(x)}{1-\sin(x)}\,dx \\
+&= \int \frac{(1-\sin(x))(1+\sin(x))}{1-\sin(x)}\,dx \\
+&= \int (1+\sin(x))\,dx \\
+&= \int 1\,dx + \int \sin(x)\,dx \\
+&= x + (-\cos(x)) \\
+&= x-\cos(x)+C
+\end{align*}
+
+\[
+\boxed{\int \frac{\cos^2(x)}{1-\sin(x)}\,dx = x-\cos(x)+C}
+\]
+
+
+\item
+
+\begin{align*}
+\int \frac{\sin(2x)}{1+\cos^4(x)}\,dx
+&= \int \frac{2\sin(x)\cos(x)}{1+\cos^4(x)}\,dx \\
+&= \int \frac{2\cos(x)}{1+\cos^4(x)} \cdot \sin(x)\,dx
+\end{align*}
+
+
+\begin{center}
+\fbox{\begin{minipage}{0.62\textwidth}
+\textbf{Helyettesítés:}\par\medskip
+$u=\cos(x)$\par
+$du=-\sin(x)\,dx \Rightarrow -du=\sin(x)\,dx$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+&= \int \frac{2u}{1+u^4}\cdot (-du) \\
+&= -\int \frac{1}{1+(u^2)^2}\cdot 2u\,du
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.48\textwidth}
+\textbf{Helyettesítés:}\par\medskip
+$t=u^2$\par
+$dt=2u\,du$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+&= -\int \frac{1}{1+t^2}\,dt \\
+&= -\arctan(t) \\
+&= -\arctan(u^2) \\
+&= -\arctan(\cos^2(x)) + C
+\end{align*}
+
+\[
+\boxed{\int \frac{\sin(2x)}{1+\cos^4(x)}\,dx
+= -\arctan(\cos^2(x)) + C}
+\]
+
+\item 
+
+\begin{align*}
+\int \frac{\sin(\tan(x))}{\cos^2(x)}\,dx
+&= \int \sin(\tan(x))\cdot \frac{1}{\cos^2(x)}\,dx
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.55\textwidth}
+\textbf{Helyettesítés:}\par\medskip
+$u=\tan(x)$\par
+$du=\frac{1}{\cos^2(x)}\,dx$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+&= \int \sin(u)\,du \\
+&= -\cos(u) \\
+&= -\cos(\tan(x)) + C
+\end{align*}
+
+\[
+\boxed{\int \frac{\sin(\tan(x))}{\cos^2(x)}\,dx
+= -\cos(\tan(x)) + C}
+\]
+
+
+
+\end{enumerate}
+
+\clearpage
+
+\section{Polinomtörtek integrálása}
+
+Itt több fajta feladat létezik:
+
+\begin{enumerate}
+
+    \item Ha $x^2 + c$ alakra hozható, akkor alakítsuk át $\arctan (x) $ -es képletté.
+    
+    \item A számláló alapból deriváltja a nevezőnek, esetleg ilyen alakra hozható
+    törtbővítéssel. Ilyenkor a félév eleji képlet alapján
+    $
+    \int \frac{f'}{f}\, dx = \ln |f|
+    $
+
+    \item Kiemelhető közös tag a számlálóban lévő és a nevezőben lévő polinomból.
+    Ezt általában úgy lehet felismerni, hogy az egyik nagyon bonyolultnak tűnő
+    függvény, a másik pedig nagyon egyszerű. Ilyenkor lehet használni a már
+    megtanult euklideszi algoritmust.
+
+    \item Ez a végső, kellemetlenebb eset. Nincs közösen kiemelhető tényező a
+    számlálóban és nevezőben. Ilyenkor a nevezőt szorzatra kell bontani, majd
+    külön törtet csinálni belőle és keresztezve szorozni. Így addig kalapáljuk
+    a függvényeket, míg az összeges tagjai az első pont alapján meg nem oldhatók.
+\end{enumerate}
+
+\subsection*{Feladatok}
+
+\begin{enumerate}
+\item
+
+\[
+\int \frac{2}{x^2 + 4}\,dx
+\]
+
+
+\item
+
+\[
+\int \frac{x+1}{x^2+2x+2}\,dx
+\]
+
+
+\item 
+
+\[
+\int \frac{1}{x^2-2x+10}\,dx
+\]
+
+
+\item
+\[
+\int \frac{x^5}{x^3+1}\,dx
+\]
+
+\item 
+
+\[
+\int \frac{x-3}{x^3-5x^2+7x-3}\,dx
+\]
+
+\item 
+
+\[
+\int \frac{3}{x(x+1)}\,dx
+\]
+
+\item 
+
+Ezeket a kifejezéseket bontsátok parciális törtekre:
+
+\[
+\frac{13x+22}{2x^2+3x-5}\
+\]
+
+\[
+\frac{487x^2-286x-572}{x^3-8}.
+\]
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+
+\begin{align*}
+\int \frac{2}{x^2+4}\,dx
+&= 2\int \frac{1}{x^2+2^2}\,dx \\
+&= 2 \cdot \frac{1}{2}\arctan\!\left(\frac{x}{2}\right) + C \\
+&= \boxed{\arctan\!\left(\frac{x}{2}\right) + C}
+\end{align*}
+
+
+\item
+
+\begin{align*}
+\int \frac{x+1}{x^2+2x+2}\,dx
+&= \int \frac{x+1}{x^2+2x+2}\cdot \frac{2}{2}\,dx \\
+&= \frac{1}{2}\int \frac{2(x+1)}{x^2+2x+2}\,dx \\
+&= \frac{1}{2}\int \frac{2x+2}{x^2+2x+2}\,dx
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.55\textwidth}
+\textbf{Helyettesítés:}\par\medskip
+$u=x^2+2x+2$\par
+$du=(2x+2)\,dx$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+\frac{1}{2}\int \frac{1}{u}\,du
+&= \frac{1}{2}\ln|u|+C \\
+&= \frac{1}{2}\ln|x^2+2x+2|+C
+\end{align*}
+
+\[
+\boxed{\int \frac{x+1}{x^2+2x+2}\,dx
+= \frac{1}{2}\ln|x^2+2x+2|+C}
+\]
+
+
+
+\item 
+
+\begin{align*}
+\int \frac{1}{x^2-2x+10}\,dx
+&= \int \frac{1}{(x-1)^2+9}\,dx \\
+&= \int \frac{1}{9\left(1+\frac{(x-1)^2}{9}\right)}\,dx \\
+&= \frac{1}{9}\int \frac{1}{1+\left(\frac{x-1}{3}\right)^2}\,dx
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.58\textwidth}
+\textbf{Helyettesítés:}\par\medskip
+$u=\dfrac{x-1}{3}$\par
+$du=\dfrac{1}{3}\,dx \Rightarrow 3\,du=\dfrac{1}{1}\,dx$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+\frac{1}{9}\int \frac{1}{1+u^2}\cdot 3\,du
+&= \frac{3}{9}\int \frac{1}{1+u^2}\,du \\
+&= \frac{1}{3}\arctan(u) + C \\
+&= \frac{1}{3}\arctan\left(\frac{x-1}{3}\right) + C
+\end{align*}
+
+\[
+\boxed{\int \frac{1}{x^2-2x+10}\,dx
+= \frac{1}{3}\arctan\left(\frac{x-1}{3}\right)+C}
+\]
+
+
+\item 
+
+\begin{align*}
+\int \frac{x^5}{x^3+1}\,dx
+&= \int \frac{x^3}{x^3+1}\cdot x^2\,dx
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.55\textwidth}
+\textbf{Helyettesítés:}\par\medskip
+$u=x^3$\par
+$du=3x^2\,dx \Rightarrow \dfrac{du}{3}=x^2\,dx$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+&= \int \frac{u}{u+1}\cdot \frac{du}{3}
+= \frac{1}{3}\int \frac{u}{u+1}\,du
+\end{align*}
+
+\begin{center}
+\fbox{\begin{minipage}{0.55\textwidth}
+\textbf{Macicsel: $+1-1$}\par\medskip
+$u=u+1-1$
+\end{minipage}}
+\end{center}
+
+\begin{align*}
+\frac{1}{3}\int \frac{u}{u+1}\,du
+&= \frac{1}{3}\int \frac{u+1-1}{u+1}\,du \\
+&= \frac{1}{3}\int \left(\frac{u+1}{u+1}-\frac{1}{u+1}\right)\,du \\
+&= \frac{1}{3}\int \left(1-\frac{1}{u+1}\right)\,du \\
+&= \frac{1}{3}\left(\int 1\,du-\int \frac{1}{u+1}\,du\right) \\
+&= \frac{1}{3}\left(u-\ln|u+1|\right)+C \\
+&= \frac{1}{3}\left(x^3-\ln|x^3+1|\right)+C
+\end{align*}
+
+\[
+\boxed{\int \frac{x^5}{x^3+1}\,dx=\frac{1}{3}\left(x^3-\ln|x^3+1|\right)+C}
+\]
+
+\item 
+
+\begin{align*}
+\int \frac{x-3}{x^3-5x^2+7x-3}\,dx
+&= \int \frac{x-3}{(x-1)^2(x-3)}\,dx \\[6pt]
+&= \int \frac{1}{(x-1)^2}\,dx \\[6pt]
+&= \int (x-1)^{-2}\,dx \\[6pt]
+&= \frac{(x-1)^{-1}}{-1} + C \\[6pt]
+&= \boxed{ -\frac{1}{x-1} + C }
+\end{align*}
+
+\item 
+
+\begin{align*}
+\int \frac{3}{x(x+1)}\,dx
+\end{align*}
+
+\begin{align*}
+\text{Parciális törtekre bontás: }
+\frac{3}{x(x+1)}=\frac{A}{x}+\frac{B}{x+1}
+\end{align*}
+
+\begin{align*}
+3=A(x+1)+Bx
+=Ax+A+Bx
+=(A+B)x+A
+\end{align*}
+
+\begin{align*}
+A+B=0,
+\qquad
+A=3
+\end{align*}
+
+\begin{align*}
+A=3,
+\qquad
+B=-3
+\end{align*}
+
+\begin{align*}
+\int \frac{3}{x(x+1)}\,dx
+&= \int \left(\frac{3}{x}-\frac{3}{x+1}\right) dx \\
+&= 3\int \frac{1}{x}\,dx - 3\int \frac{1}{x+1}\,dx \\
+&= 3\ln|x| - 3\ln|x+1| + C \\
+&= \boxed{3\ln\left|\frac{x}{x+1}\right| + C}
+\end{align*}
+
+\item
+
+\[
+\frac{13x+22}{2x^2+3x-5}
+=
+\frac{13x+22}{(2x+5)(x-1)}
+=
+\frac{A}{2x+5}+\frac{B}{x-1}.
+\]
+
+\[
+13x+22 = A(x-1)+B(2x+5).
+\]
+
+\[
+13x+22 = (A+2B)x+(-A+5B).
+\]
+
+\[
+\begin{cases}
+A+2B=13,\\
+-A+5B=22.
+\end{cases}
+\]
+
+\[
+B=5,
+\qquad
+A=3.
+\]
+
+\[
+\boxed{
+\frac{13x+22}{2x^2+3x-5}
+=
+\frac{3}{2x+5}
++
+\frac{5}{x-1}
+}
+\]
+
+A feladat második részének kidolgozását az olvasóra hagyjuk, a jó megoldás szembetűnő lesz (eskü érett felnőttek vagyunk amúgy).
+
+\end{enumerate}
+
+
+\clearpage
+
+\section{Integrálhelyettesítés (határozott)}
+
+Ezekben a feladatokban a helyettesítés során a határok megváltozása az érdekes.
+
+\subsection*{Feladatok}
+\begin{enumerate}
+\item
+
+\[
+\int_{1}^{2} (3x+4)^3 \, dx
+\]
+
+\item 
+
+\[
+\int_{-1}^{0} \frac{3}{e^x+1}\,dx
+\]
+
+
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+
+\begin{align*}
+\int_{1}^{2} (3x+4)^3 \, dx
+\end{align*}
+
+\begin{align*}
+\text{Helyettesítés: }
+u = 3x+4,
+\quad
+du = 3\,dx,
+\quad
+dx = \frac{1}{3}du
+\end{align*}
+
+\begin{align*}
+x=1 \Rightarrow u=7,
+\qquad
+x=2 \Rightarrow u=10
+\end{align*}
+
+\begin{align*}
+\int_{1}^{2} (3x+4)^3 \, dx
+&= \int_{7}^{10} u^3 \cdot \frac{1}{3} \, du \\
+&= \frac{1}{3} \int_{7}^{10} u^3 \, du \\
+&= \frac{1}{3} \left[ \frac{u^4}{4} \right]_{7}^{10} \\
+&= \frac{1}{12} \left(10^4 - 7^4 \right) \\
+&= \frac{1}{12} (10000 - 2401) \\
+&= \boxed{\frac{7599}{12}}
+\end{align*}
+
+
+\item 
+
+\begin{align*}
+\int_{-1}^{0} \frac{3}{e^x+1}\,dx
+\end{align*}
+
+\begin{align*}
+\text{Helyettesítés: }
+u = e^x + 1,
+\quad
+du = e^x dx
+\end{align*}
+
+\begin{align*}
+\text{Szorzunk } \frac{e^x}{e^x}:
+\quad
+\int_{-1}^{0} \frac{3e^x}{(e^x+1)e^x}\,dx
+\end{align*}
+
+\begin{align*}
+= \int_{-1}^{0} \frac{3e^x}{u\,e^x}\,dx
+= \int_{-1}^{0} \frac{3}{u}\,du
+\end{align*}
+
+\begin{align*}
+x=-1 \Rightarrow u = e^{-1}+1,
+\qquad
+x=0 \Rightarrow u = 2
+\end{align*}
+
+\begin{align*}
+\int_{-1}^{0} \frac{3}{e^x+1}\,dx
+&= 3 \int_{e^{-1}+1}^{2} \frac{1}{u}\,du \\
+&= 3 \left[ \ln|u| \right]_{e^{-1}+1}^{2} \\
+&= \boxed{3 \left( \ln 2 - \ln(1+e^{-1}) \right)}
+\end{align*}
+
+
+
+\end{enumerate}
+
+\clearpage
+
+
+\section{Forgástestek térfogata}
+
+A forgástest térfogata a síkidom elemi részekre bontásával
+és az elemi térfogatok határértékének képzésével adható meg.
+Ha az $f(x)\ge 0$ folytonos függvény az $[a,b]$ intervallumon
+az $x$-tengely körül forog, akkor a keletkező forgástest térfogata:
+
+\[
+V=\pi\int_a^b f(x)^2\,dx.
+\]
+
+Ez a képlet a térfogat integrálos definíciójából származik,
+és a forgás során keletkező körlapok területének összegzését fejezi ki.
+
+A feladatok mellé igyekeztünk grafikus ágrázolást is készíteni, hogy ezzel is segítsük a megértést.
+
+\subsection*{Feladatok}
+\begin{enumerate}
+\item
+Határozzuk meg annak a forgástestnek a térfogatát, amelyet az
+\[
+f(x)=\sqrt{x}
+\]
+függvény grafikonja, az $x$-tengely, valamint az $x=0$ és $x=4$ egyenesek
+által határolt síkidom $x$-tengely körüli forgatásával kapunk.
+
+\item 
+
+Számítsuk ki annak a forgástestnek a térfogatát, amelyet az
+\[
+f(x)=x
+\qquad \text{és} \qquad
+g(x)=x^2
+\]
+függvények által határolt tartomány $x$-tengely körüli forgatásával kapunk.
+
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+A forgáskör sugara:
+\[
+r(x)=\sqrt{x}.
+\]
+
+A térfogat:
+\[
+V=\pi\int_0^4 r(x)^2\,dx
+   =\pi\int_0^4 (\sqrt{x})^2\,dx
+   =\pi\int_0^4 x\,dx.
+\]
+
+\[
+V=\pi\left[\frac{x^2}{2}\right]_0^4
+  =\pi\cdot\frac{16}{2}
+  =8\pi.
+\]
+
+Tehát a forgástest térfogata:
+\[
+\boxed{V=8\pi.}
+\]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Forgastest_3.png}
+    \caption{Az 1. feladat forgástestének ábrája (Forrás: GeoGebra)}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{suvegcukor.png}
+    \caption{Süvegcukor :)}
+\end{figure}
+
+\clearpage
+\item 
+
+Először meghatározzuk a metszéspontokat:
+\[
+x=x^2
+\quad \Rightarrow \quad
+x(x-1)=0
+\quad \Rightarrow \quad
+x=0,1.
+\]
+
+A $(0,1)$ intervallumon $f(x)=x$ a felső, $g(x)=x^2$ az alsó görbe.
+
+Külső sugár:
+\[
+R(x)=x.
+\]
+
+Belső sugár:
+\[
+r(x)=x^2.
+\]
+
+A térfogat:
+\[
+V=\pi\int_0^1 \left(R(x)^2-r(x)^2\right)\,dx
+  =\pi\int_0^1 (x^2-x^4)\,dx.
+\]
+
+\[
+V=\pi\left[
+\frac{x^3}{3}-\frac{x^5}{5}
+\right]_0^1
+=\pi\left(\frac{1}{3}-\frac{1}{5}\right)
+=\frac{2\pi}{15}.
+\]
+
+Tehát:
+\[
+\boxed{V=\frac{2\pi}{15}.}
+\]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Forgastest_2.png}
+    \caption{A 2. feladat forgástestének ábrája (Forrás: GeoGebra)}
+\end{figure}
+
+
+\end{enumerate}
+
+
+\clearpage
+
+\section{Ívhossz}
+
+
+Az analízisben igen gyakran felmerülő probléma egy görbe hosszának meghatározása
+két adott pont között. Egy síkbeli görbe ívhossza intuitívan úgy értelmezhető, mint a görbét 
+megközelítő egyre finomabb töröttvonalak hosszának határértéke. 
+Ennek eredményeként az ívhossz integrál segítségével számítható ki.
+
+Legyen a görbe megadva az $y=f(x)$ függvénnyel, ahol 
+$f$ folytonosan differenciálható az $[a,b]$ intervallumon. 
+Ekkor a görbe ívhossza az $x=a$ és $x=b$ pontok között:
+
+\[
+L=\int_a^b \sqrt{1+\big(f'(x)\big)^2}\,dx.
+\]
+
+Ahogy láthatjátok, az ívhossz feladatoknál már kicsit bonyolultabb a képlet, mint a forgástestek térfogatánál. Ennek ellenére igyekeztünk olyan feladatokat gyűjteni ahol a megoldások nem véletlenszerűek, szép számok jönnek ki eredményül.
+
+\subsection*{Feladatok}
+\begin{enumerate}
+
+\item 
+
+\[
+f(x) = \sqrt{25 - x^2},
+\qquad I = [0;5],
+\]
+\item
+\[
+f(x)=\sqrt{16-x^2},
+\qquad I=[0;2\sqrt{3}],
+\]
+
+\item
+\[
+f(x)=\frac{2x-2}{3}\sqrt{x-1},
+\qquad I=[1;2]
+\]
+
+\item
+\[
+f(x)=\sqrt{x}-\frac{\sqrt{x^3}}{3},
+\qquad I=[1;4].
+\]
+
+\item
+\[
+f(x)=\ln(x^2-1),
+\qquad I=[2;4].
+\]
+
+\item 
+\[
+f(x)=\ln x,
+\qquad I=[1;2].
+\]
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+\begin{enumerate}
+
+\item
+
+Adott
+\[
+f(x)=\sqrt{25-x^2},\qquad x\in[0,5].
+\]
+Ívhossz:
+\[
+L=\int_{0}^{5}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
+\]
+Derivált:
+\[
+f'(x)=\frac{1}{2}(25-x^2)^{-1/2}\cdot(-2x)=-\frac{x}{\sqrt{25-x^2}}.
+\]
+Ekkor
+\[
+1+\bigl(f'(x)\bigr)^2
+=1+\frac{x^2}{25-x^2}
+=\frac{25}{25-x^2},
+\]
+
+\[
+\sqrt{1+\bigl(f'(x)\bigr)^2}=\frac{5}{\sqrt{25-x^2}}.
+\]
+
+\[
+L_2=\int_{0}^{5}\frac{5}{\sqrt{25-x^2}}\,dx
+=5\Bigl[\arcsin\!\Bigl(\frac{x}{5}\Bigr)\Bigr]_{0}^{5}
+=\boxed{\frac{5\pi}{2}.}
+\]
+
+\item 
+\[
+f(x)=\sqrt{16-x^2},\qquad x\in[0,2\sqrt{3}].
+\]
+
+Az ívhossz képlete:
+\[
+L=\int_{0}^{2\sqrt{3}}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
+\]
+
+Először meghatározzuk a deriváltat:
+\[
+f'(x)=\frac{-x}{\sqrt{16-x^2}}.
+\]
+
+Ezután kiszámítjuk az integrandus kifejezést:
+\[
+\sqrt{1+\bigl(f'(x)\bigr)^2}
+=\sqrt{1+\frac{x^2}{16-x^2}}
+=\sqrt{\frac{16}{16-x^2}}
+=\frac{4}{\sqrt{16-x^2}}.
+\]
+
+Így az ívhossz integrálja:
+\[
+L=\int_{0}^{2\sqrt{3}} \frac{4}{\sqrt{16-x^2}}\,dx.
+\]
+
+Felhasználjuk az ismert integrálképletet:
+\[
+\int \frac{1}{\sqrt{a^2-x^2}}\,dx=\arcsin\!\left(\frac{x}{a}\right)+C.
+\]
+
+Ezért
+\[
+L=4\Bigl[\arcsin\!\Bigl(\frac{x}{4}\Bigr)\Bigr]_{0}^{2\sqrt{3}}
+=4\arcsin\!\Bigl(\frac{\sqrt{3}}{2}\Bigr).
+\]
+
+Mivel $\arcsin(\sqrt{3}/2)=\pi/3$, így a megoldás:
+\[
+\boxed{L=\frac{4\pi}{3}.}
+\]
+
+\item 
+
+Először egyszerűsítünk:
+\[
+f(x)=\frac{2}{3}(x-1)\sqrt{x-1}=\frac{2}{3}(x-1)^{3/2}.
+\]
+Deriválva:
+\[
+f'(x)=\frac{2}{3}\cdot \frac{3}{2}(x-1)^{1/2}=\sqrt{x-1}.
+\]
+Az ívhossz képlete:
+\[
+L=\int_{1}^{2}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx
+=\int_{1}^{2}\sqrt{1+(x-1)}\,dx
+=\int_{1}^{2}\sqrt{x}\,dx.
+\]
+Integrálva:
+\[
+\int \sqrt{x}\,dx=\int x^{1/2}\,dx=\frac{2}{3}x^{3/2}+C,
+\]
+tehát
+\[
+L=\left[\frac{2}{3}x^{3/2}\right]_{1}^{2}
+=\frac{2}{3}\left(2^{3/2}-1\right)
+=\frac{2}{3}\left(2\sqrt{2}-1\right).
+\]
+\[
+\boxed{L=\frac{2}{3}\left(2\sqrt{2}-1\right).}
+\]
+
+\item 
+
+
+\subsubsection*{Megoldás}
+
+Az ívhossz képlete:
+\[
+L=\int_{1}^{4}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
+\]
+
+Először írjuk át a függvényt hatványalakba:
+\[
+f(x)=x^{1/2}-\frac13 x^{3/2}.
+\]
+
+Deriválva:
+\[
+f'(x)=\frac12 x^{-1/2}-\frac13\cdot\frac32 x^{1/2}
+=\frac12 x^{-1/2}-\frac12 x^{1/2}
+=\frac12\left(\frac1{\sqrt{x}}-\sqrt{x}\right).
+\]
+
+Közös nevezőre hozva:
+\[
+f'(x)=\frac12\cdot\frac{1-x}{\sqrt{x}}.
+\]
+
+Négyzetre emelve:
+\[
+\bigl(f'(x)\bigr)^2=\frac14\frac{(1-x)^2}{x}.
+\]
+
+Ezért
+\[
+1+\bigl(f'(x)\bigr)^2
+=1+\frac{(1-x)^2}{4x}
+=\frac{4x+(1-2x+x^2)}{4x}
+=\frac{x^2+2x+1}{4x}
+=\frac{(x+1)^2}{4x}.
+\]
+
+Mivel $x\in[1,4]$, ezért
+\[
+\sqrt{1+\bigl(f'(x)\bigr)^2}
+=\frac{x+1}{2\sqrt{x}}.
+\]
+
+Az ívhossz:
+\[
+L=\int_{1}^{4}\frac{x+1}{2\sqrt{x}}\,dx
+=\frac12\int_{1}^{4}\left(\sqrt{x}+x^{-1/2}\right)dx.
+\]
+
+Integrálva:
+\[
+\int \sqrt{x}\,dx=\frac{2}{3}x^{3/2},
+\qquad
+\int x^{-1/2}\,dx=2x^{1/2}.
+\]
+
+Így
+\[
+L=\frac12\left[\frac{2}{3}x^{3/2}+2x^{1/2}\right]_{1}^{4}
+=\left[\frac{1}{3}x^{3/2}+x^{1/2}\right]_{1}^{4}.
+\]
+
+Kiértékelve:
+\[
+L=\left(\frac{8}{3}+2\right)-\left(\frac{1}{3}+1\right)
+=\frac{14}{3}-\frac{4}{3}
+=\frac{10}{3}.
+\]
+
+\[
+\boxed{L=\frac{10}{3}.}
+\]
+
+\item 
+
+Az ívhossz képlete:
+\[
+L=\int_{2}^{4}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
+\]
+
+Deriváljuk a függvényt:
+\[
+f'(x)=\frac{2x}{x^2-1}.
+\]
+
+Ekkor
+\[
+1+\bigl(f'(x)\bigr)^2
+=1+\frac{4x^2}{(x^2-1)^2}
+=\frac{(x^2-1)^2+4x^2}{(x^2-1)^2}.
+\]
+
+A számláló egyszerűsítése:
+\[
+(x^2-1)^2+4x^2
+=x^4-2x^2+1+4x^2
+=x^4+2x^2+1
+=(x^2+1)^2.
+\]
+
+Így
+\[
+\sqrt{1+\bigl(f'(x)\bigr)^2}
+=\frac{x^2+1}{x^2-1},
+\]
+mivel $x\in[2,4]$ esetén $x^2-1>0$.
+
+Az ívhossz:
+\[
+L=\int_{2}^{4}\frac{x^2+1}{x^2-1}\,dx.
+\]
+
+Egyszerűsítünk:
+\[
+\frac{x^2+1}{x^2-1}
+=1+\frac{2}{x^2-1}.
+\]
+
+Ezért
+\[
+L=\int_{2}^{4}1\,dx
++2\int_{2}^{4}\frac{1}{x^2-1}\,dx.
+\]
+
+Felbontjuk részlettörtekre:
+\[
+\frac{1}{x^2-1}
+=\frac{1}{(x-1)(x+1)}
+=\frac12\left(\frac{1}{x-1}-\frac{1}{x+1}\right).
+\]
+
+Integrálva:
+\[
+\int \frac{1}{x^2-1}\,dx
+=\frac12\ln\left|\frac{x-1}{x+1}\right|.
+\]
+
+Így
+\[
+L=(4-2)+
+\left[\ln\left(\frac{x-1}{x+1}\right)\right]_{2}^{4}.
+\]
+
+Kiértékelve:
+\[
+L=2+\ln\left(\frac{3/5}{1/3}\right)
+=2+\ln\left(\frac{9}{5}\right).
+\]
+
+\[
+\boxed{L=2+\ln\!\left(\frac{9}{5}\right).}
+\]
+
+\item 
+
+\subsubsection*{Megoldás}
+
+Az ívhossz képlete:
+\[
+L=\int_{1}^{2}\sqrt{1+\bigl(f'(x)\bigr)^2}\,dx.
+\]
+
+Deriváljuk a függvényt:
+\[
+f'(x)=\frac{1}{x}.
+\]
+
+Ezért
+\[
+\sqrt{1+\bigl(f'(x)\bigr)^2}
+=\sqrt{1+\frac{1}{x^2}}
+=\frac{\sqrt{x^2+1}}{x},
+\qquad (x>0).
+\]
+
+Így az ívhossz:
+\[
+L=\int_{1}^{2}\frac{\sqrt{x^2+1}}{x}\,dx.
+\]
+
+Alkalmazzuk a helyettesítést:
+\[
+t^2=x^2+1.
+\]
+Ekkor
+\[
+2t\,dt=2x\,dx
+\quad\Rightarrow\quad
+dx=\frac{t}{x}\,dt,
+\qquad
+x^2=t^2-1.
+\]
+
+Határok átszámítása:
+\[
+x=1 \;\Rightarrow\; t=\sqrt{1^2+1}=\sqrt{2},
+\qquad
+x=2 \;\Rightarrow\; t=\sqrt{2^2+1}=\sqrt{5}.
+\]
+
+Az integrandus átalakul:
+\[
+\frac{\sqrt{x^2+1}}{x}\,dx
+=\frac{t}{x}\cdot\frac{t}{x}\,dt
+=\frac{t^2}{x^2}\,dt
+=\frac{t^2}{t^2-1}\,dt.
+\]
+
+Tehát a helyettesítés után:
+\[
+L=\int_{\sqrt{2}}^{\sqrt{5}} \frac{t^2}{t^2-1}\,dt
+=\int_{\sqrt{2}}^{\sqrt{5}}\left(1+\frac{1}{t^2-1}\right)dt.
+\]
+
+Részlettörtekre bontva:
+\[
+\frac{1}{t^2-1}
+=\frac12\left(\frac{1}{t-1}-\frac{1}{t+1}\right).
+\]
+
+Integrálva:
+\[ \boxed{
+L=
+\left[
+t+\frac12\ln\left|\frac{t-1}{t+1}\right|
+\right]_{\sqrt{2}}^{\sqrt{5}}}
+\]
+
+Behelyettesítve elég csúnya eredményt kapunk, itt inkább a helyettesítésnek és határváltozásnak volt sportértéke.
+\end{enumerate}
+
+
+\clearpage
+
+\section{Impropius integrálok konvergenciavizsgálata}
+\subsection*{Elméleti áttekintő}
+
+Az alábbi két feladat az impropius integrálok konvergenciavizsgálatáról szól. Ennél a vizsgafeladat-típusnál igazából nem is az integrál értéke számít (sokszor numerikusan túl bonyolult lenne meghatározni, ha egyáltalán lehetséges, pl a trigonometrikus függvényeknél jellemző ez inkább). 
+
+\noindent Így célunk az, hogy eldöntsük, az impropius integrál \textbf{konvergens/divergens/nem létezik}. (Ha konvergens, se kell a pontos eredmény). Ennek meghatározásához konvergenciakritériumukra lesz szükségünk (itt mindenkinek meglesz a déjà vu Analízis I-ből, amikor valós sorok konvergenciáját vizsgáltátok. Az elv ugyanaz, csak itt sorok helyett integrálokra alkalmazzátok a – szerencsére nem túl sokféle kritérium egyikét). 
+
+\noindent Fontos, hogy vizsgán írjátok le \textbf{PONTOSAN}, mit tartalmaz a kritériumokat definiáló állítás, ugyanis sok feltételt tartalmaznak és mindegyiknek teljesülnie kell. No meg pontot is ér…
+
+\noindent A vizsgálathoz konvergenciakritériumokat alkalmazunk.
+
+\section*{1. Dirichlet-féle kritérium}
+
+\[
+\textbf{Tétel: } \text{Legyenek } f,g : [a,+\infty) \to \mathbb{R},
+\quad
+f \text{ folytonos és } \int_a f \text{ korlátos;}
+\]
+\[
+g \text{ folytonosan differenciálható, }
+\lim_{x\to\infty} g=0,
+\text{ és } g \text{ monoton fogyó.}
+\]
+\[
+\text{Ekkor }
+\int_a^{\infty} f\cdot g
+\text{ impropius integrál konvergens.}
+\]
+\noindent Amint szembetűnik egyből, ez egy elég körülményes állítás, nagyon sok mindennek kell \textit{jókor lennie jó helyen}, ezért csak óvatosan ajánlott a használata (pl. ha a másik kettő nem működik). Leginkább akkor javasolt, ha az integrál 2 olyan függvény szorzata, ahol az egyik (mondjuk az f) oszcilláló (tehát valami sinus vagy cosinus, illetve transzformáltjaik), integrálja korlátos, a g pedig monoton fogyólag tart 0-hoz (pl. $1/x, 1/\sqrt{x}$ stb..)
+
+\section*{2. Majoránskritérium}
+
+\[
+\textbf{Tétel: }
+\text{Legyenek } f,g : I \to \mathbb{R} \text{ lokálisan integrálható függvények, }
+|f| \le g.
+\]
+\[
+\int_I g \text{ konvergens impropius integrál.}
+\]
+\[
+\text{Ekkor } \int_I f \text{ is konvergens, és }
+\left| \int_I f \right| \le \int_I g.
+\]
+
+\noindent Akkor ajánlott, ha a függvényről látszik, hogy \textit{viszonylag gyorsan} tart 0-hoz, pl a nevezőben x valamilyen hatványa szerepel, a számlálóban meg valamilyen korlátos függvény (trigonometrikus fv-ek pl.  becslés során könnyen kezelhetők, lecserélheted őket valamilyen konstansra pl, majd a feladatban ez világossá válik). A feladat találni olyan g függvényt, amely nagyobb mint f az intervallum minden elemére és még mindig konvergens az impropius integrálja.
+
+\section*{3. Minoránskritérium}
+
+\[
+\textbf{Tétel:}
+\quad
+\text{Legyenek } f,g : I \to \mathbb{R} \text{ lokálisan integrálható függvények, }
+|g| \le f.
+\]
+\[
+\int_I g \text{ divergens impropius integrál.}
+\]
+\[
+\text{Ekkor } \int_I f \text{ is divergens, és } 
+\left| \int_I g \right| \le \int_I f.
+\]
+
+\noindent Akkor ajánlott, ha a függvény \textit{lassan tart 0-hoz (ha egyáltalán tart)}, és találni akarunk emiatt egy f-nél kisebb g függvényt, aminek az impropius integrálja divergens. pl: $\int_{1}^{\infty} \frac{2+\sin x}{x}\,dx$ tehát ha a nevezőben x valamilyen 1-nél kisebb hatványa szerepel, vagy maga x az első hatványon, akkor a számlálóban lévő kifejezést egy pozitív konstanssal lehet alulról becsülni. Itt pl a számláló $\ge$ 1, lehet a minoráns az 1/x, ami ezen az intervallumon divergens.
+
+
+\subsection*{Feladatok}
+\begin{enumerate}
+  \item $\displaystyle \int_{1}^{\infty} \frac{\sin x}{x^{2}}\,dx$ konvergens-e?
+  \item $\displaystyle \int_{0}^{1} \frac{\cos^{2}x}{x}\,dx$ konvergens-e?
+\end{enumerate}
+
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item 
+\[
+\int_{1}^{\infty} \frac{\sin x}{x^2}\,dx
+\text{ esetén alkalmazzuk a Dirichlet-féle tételt.}
+\]
+
+Legyenek
+\[
+f(x)=\sin x,
+\qquad
+g(x)=\frac{1}{x^2}.
+\]
+
+\[
+\lim_{x\to\infty} \frac{1}{x^2}=0,
+\qquad
+\int \sin x\,dx = [-\cos x],
+\]
+ami korlátos, mert $-\cos x \in [-1,1]$.
+
+$f$ és $g$ is folytonos függvények, ezért
+\[
+\int_{1}^{\infty} f\cdot g
+=
+\int_{1}^{\infty} \frac{\sin x}{x^2}\,dx
+\]
+\[
+\boxed{\textbf{konvergens.}}
+\]
+\item 
+
+Jelen esetben olyan függvényt kell találni, amely minorálja a
+\[
+\frac{\cos^2 x}{x}
+\]
+függvényt, és amelynek impropius integrálja divergens $[0,1]$-en.
+
+\[
+\forall x\in[0,1]\quad \min \cos x = \cos 1,
+\]
+ezért
+\[
+\cos^2 x \ge \cos^2 1.
+\]
+
+\[
+f(x)=\frac{\cos^2 x}{x}
+\ge
+\frac{\cos^2 1}{x}
+=: g(x).
+\]
+
+\[
+\cos^2 1 \int_0^1 \frac{1}{x}\,dx
+=
+\cos^2 1 \left[ \ln x \right]_0^1
+=
+\cos^2 1 \bigl(\ln 1 - \lim_{x\to0^+}\ln x \bigr)
+=
++\infty.
+\]
+
+Így
+\[
+\int_0^1 \frac{\cos^2 x}{x}\,dx
+\]
+\[
+\boxed{\textbf{divergens.}}
+\]
+
+
+\end{enumerate}
+
+
+\clearpage
+
+
+\section{Érintőhipersík}
+
+Ezek a feladatok eléggé egy kaptafára mennek, de egyet teljesen levezettünk, ha valami nem lett volna órán tiszta. Ha még gyakorolni szeretnétek nyugodtan használhatjátok a kedvenc függvényeiteket is.
+
+\subsection*{Feladatok}
+{\large
+\begin{enumerate}
+\item $f(x,y)=\frac{x^2+1}{y^3+2}, \quad x=2, \quad y=2$
+\end{enumerate}
+}
+\subsection*{Megoldások}
+\setcounter{equation}{0}
+
+\begin{enumerate}[label=\alph*), leftmargin=*, itemsep=1em]
+
+\item Gradiensek:
+
+\setcounter{equation}{0}
+\begin{align*}
+d_1 f(x,y) &= \frac{2x}{y^3+2} \\
+d_2 f(x,y) &= \frac{(-1)\,3y^2\,(x^2+1)}{(y^3+2)^2}
+\end{align*}
+
+Válasz:
+\[
+\left[
+\frac{2x}{y^3+2}
+,\;
+\frac{(-1)\,3y^2\,(x^2+1)}{(y^3+2)^2}
+\right]
+\]
+
+\item Érintősík egyenlete:
+
+\setcounter{equation}{0}
+\begin{align*}
+z
+&= \frac{2^2+1}{2^3+2}
++ \frac{2\cdot 2}{2^3+2}(x-2)
++ \frac{-3\cdot 2^2(2^2+1)}{(2^3+2)^2}(y-2) \\
+z
+&= \frac{5}{10}
++ \frac{4}{10}x
+- \frac{8}{10}
+- \frac{6}{10}y
++ \frac{12}{10} \\
+z
+&= \frac{9}{10}
++ \frac{4}{10}x
+- \frac{6}{10}y
+\end{align*}
+
+Válasz:
+\[
+\frac{4}{10}x - \frac{6}{10}y - z = -\frac{9}{10}
+\]
+
+\item Normálvektor:
+
+\[
+\left[
+\frac{4}{10}
+,\;
+-\frac{6}{10}
+,\;
+-1
+\right]
+\]
+
+\end{enumerate}
+
+\clearpage
+
+\section{Deriválás (láncszabály)}
+
+Ennek a feladatnak a lényege, hogy ne ijedjetek meg ha csúnya függvényeket láttok feladatokban. Ezen a ponton már a félévben találkoztatok mindegyikkel deriválós vagy integrálós feladatban. A végeredmény sokkal szebb, mint amilyennek ránézésre sejtitek.
+
+\subsection*{Feladatok}
+\begin{enumerate}
+\item 
+
+Adottak a $f:\mathbb{R}^3\to\mathbb{R}^3,
+g:\mathbb{R}^3\to\mathbb{R}^3$ függvények a következőképpen:
+
+\[
+f(a,b,c) =
+\begin{pmatrix}
+cb \sin(\sin (a)) \\
+- \ln(\cos(abc)) \\
+e^{abc} + \arctan(a) + \ln\sqrt{bc}
+\end{pmatrix}
+\]
+
+\[
+g(u,w,z) =
+\begin{pmatrix}
+\arcsin(u+w) + z \\
+\tan(uz) \\
+\frac{2^z}{\ln2} + e^{\sin(u+w)}
+\end{pmatrix}
+\]
+Adjuk meg
+$
+(g \circ f)'
+$
+függvény értékét a $(0,1,1)$ helyen!
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+
+Adott a
+\[
+f(a,b,c) =
+\begin{pmatrix}
+cb \sin(\sin a) \\
+- \ln(\cos(abc)) \\
+e^{abc} + \arctan(a) + \ln\sqrt{bc}
+\end{pmatrix},
+\qquad
+g(u,w,z) =
+\begin{pmatrix}
+\arcsin(u+w) + z \\
+\tan(uz) \\
+\dfrac{2^z}{\ln 2} + e^{\sin(u+w)}
+\end{pmatrix}.
+\]
+Keressük \((g\circ f)'(0,1,1)\)-et, azaz a Jacobi-mátrixot a pontban.
+
+\subsubsection*{1. Láncszabály}
+
+Jelölje \(p=(0,1,1)\). Többváltozós láncszabály szerint:
+\[
+D(g\circ f)(p)=Dg(f(p))\cdot Df(p).
+\]
+
+\subsubsection*{2. A belső függvény értéke}
+
+Számoljuk ki \(f(p)\)-t:
+\[
+f_1(0,1,1)=1\cdot 1\cdot \sin(\sin 0)=0,
+\]
+\[
+f_2(0,1,1)=-\ln(\cos(0\cdot 1\cdot 1))=-\ln(1)=0,
+\]
+\[
+f_3(0,1,1)=e^{0}+\arctan(0)+\ln\sqrt{1\cdot 1}=1+0+0=1.
+\]
+Tehát
+\[
+f(0,1,1)=(0,0,1)=:q.
+\]
+
+\subsubsection*{3. A \(Df(0,1,1)\) Jacobi-mátrix}
+
+\paragraph{Első komponens:} \(f_1(a,b,c)=cb\,\sin(\sin a)\).
+\[
+\frac{\partial f_1}{\partial a}
+=cb\cdot \cos(\sin a)\cdot \cos a
+\Rightarrow
+\frac{\partial f_1}{\partial a}(0,1,1)=1,
+\]
+\[
+\frac{\partial f_1}{\partial b}=c\sin(\sin a)\Rightarrow 0,
+\qquad
+\frac{\partial f_1}{\partial c}=b\sin(\sin a)\Rightarrow 0.
+\]
+
+\paragraph{Második komponens:} \(f_2(a,b,c)=-\ln(\cos(abc))\).
+Legyen \(t=abc\). Ekkor
+\[
+\frac{d}{dt}\bigl[-\ln(\cos t)\bigr]=\tan t,
+\]
+így
+\[
+\frac{\partial f_2}{\partial a}=\tan(abc)\,bc,\quad
+\frac{\partial f_2}{\partial b}=\tan(abc)\,ac,\quad
+\frac{\partial f_2}{\partial c}=\tan(abc)\,ab.
+\]
+A pontban \(abc=0\), tehát \(\tan(0)=0\), vagyis mindhárom részderivált \(0\).
+
+\paragraph{Harmadik komponens:} \(f_3(a,b,c)=e^{abc}+\arctan(a)+\ln\sqrt{bc}\).
+Használjuk:
+\[
+\ln\sqrt{bc}=\frac12\ln(bc)=\frac12(\ln b+\ln c).
+\]
+Ekkor
+\[
+\frac{\partial f_3}{\partial a}=e^{abc}\,bc+\frac{1}{1+a^2}
+\Rightarrow
+\frac{\partial f_3}{\partial a}(0,1,1)=1+1=2,
+\]
+\[
+\frac{\partial f_3}{\partial b}=e^{abc}\,ac+\frac{1}{2b}
+\Rightarrow
+\frac{\partial f_3}{\partial b}(0,1,1)=0+\frac12=\frac12,
+\]
+\[
+\frac{\partial f_3}{\partial c}=e^{abc}\,ab+\frac{1}{2c}
+\Rightarrow
+\frac{\partial f_3}{\partial c}(0,1,1)=0+\frac12=\frac12.
+\]
+
+Összefoglalva:
+\[
+Df(0,1,1)=
+\begin{pmatrix}
+1 & 0 & 0\\
+0 & 0 & 0\\
+2 & \frac12 & \frac12
+\end{pmatrix}.
+\]
+
+\subsubsection*{4. A \(Dg(q)\) Jacobi-mátrix \(q=(0,0,1)\)-ben}
+
+\paragraph{Első komponens:} \(g_1(u,w,z)=\arcsin(u+w)+z\).
+\[
+\frac{\partial g_1}{\partial u}=\frac{1}{\sqrt{1-(u+w)^2}},
+\quad
+\frac{\partial g_1}{\partial w}=\frac{1}{\sqrt{1-(u+w)^2}},
+\quad
+\frac{\partial g_1}{\partial z}=1.
+\]
+Mivel \(u+w=0\) a pontban, ezért:
+\[
+\left.\frac{\partial g_1}{\partial u}\right|_{q}=1,\quad
+\left.\frac{\partial g_1}{\partial w}\right|_{q}=1,\quad
+\left.\frac{\partial g_1}{\partial z}\right|_{q}=1.
+\]
+
+\paragraph{Második komponens:} \(g_2(u,w,z)=\tan(uz)\).
+\[
+\frac{\partial g_2}{\partial u}=z\sec^2(uz),\quad
+\frac{\partial g_2}{\partial w}=0,\quad
+\frac{\partial g_2}{\partial z}=u\sec^2(uz).
+\]
+A pontban \(u=0,\ z=1,\ uz=0,\ \sec^2(0)=1\), tehát:
+\[
+\left.\frac{\partial g_2}{\partial u}\right|_{q}=1,\quad
+\left.\frac{\partial g_2}{\partial w}\right|_{q}=0,\quad
+\left.\frac{\partial g_2}{\partial z}\right|_{q}=0.
+\]
+
+\paragraph{Harmadik komponens:} \(g_3(u,w,z)=\dfrac{2^z}{\ln 2}+e^{\sin(u+w)}\).
+\[
+\frac{\partial g_3}{\partial u}=e^{\sin(u+w)}\cos(u+w),
+\quad
+\frac{\partial g_3}{\partial w}=e^{\sin(u+w)}\cos(u+w),
+\]
+\[
+\frac{\partial g_3}{\partial z}=\frac{1}{\ln 2}\cdot (2^z\ln 2)=2^z.
+\]
+A pontban \(u+w=0\Rightarrow e^{\sin 0}\cos 0=1\), illetve \(z=1\Rightarrow 2^z=2\), így:
+\[
+\left.\frac{\partial g_3}{\partial u}\right|_{q}=1,\quad
+\left.\frac{\partial g_3}{\partial w}\right|_{q}=1,\quad
+\left.\frac{\partial g_3}{\partial z}\right|_{q}=2.
+\]
+
+Tehát
+\[
+Dg(0,0,1)=
+\begin{pmatrix}
+1 & 1 & 1\\
+1 & 0 & 0\\
+1 & 1 & 2
+\end{pmatrix}.
+\]
+
+\subsubsection*{5. Szorzás (láncszabály)}
+
+\[
+D(g\circ f)(0,1,1)
+=
+Dg(0,0,1)\,Df(0,1,1)
+=
+\begin{pmatrix}
+1 & 1 & 1\\
+1 & 0 & 0\\
+1 & 1 & 2
+\end{pmatrix}
+\begin{pmatrix}
+1 & 0 & 0\\
+0 & 0 & 0\\
+2 & \frac12 & \frac12
+\end{pmatrix}
+=
+\begin{pmatrix}
+3 & \frac12 & \frac12\\
+1 & 0 & 0\\
+5 & 1 & 1
+\end{pmatrix}.
+\]
+
+\[
+\boxed{
+(g\circ f)'(0,1,1)
+=
+D(g\circ f)(0,1,1)
+=
+\begin{pmatrix}
+3 & \frac12 & \frac12\\
+1 & 0 & 0\\
+5 & 1 & 1
+\end{pmatrix}
+}
+\]
+
+
+
+\end{enumerate}
+
+
+\clearpage
+
+
+
+\section{Lagrange-feladat}
+
+Az alábbi feladatok szintén egy kaptafára mennek, nem beszélve arról, hogy mire ehhez a fejezethez értek analízisből, addigra mikrón már a könyökötökön fog kijönni a Lagrangeozás.
+
+\subsection*{Feladatok}
+\begin{enumerate}
+\item Oldjuk meg az alábbi egyenlőségekkel korlátozott feltételes szélsőérték-feladatot: 
+
+\[
+\begin{cases}
+x^2 + y^2 \to \min/\max \\
+x + y = 6
+\end{cases}
+\]
+
+\end{enumerate}
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+
+\[
+\text{Célfüggvény: } f(x,y)=x^2+y^2;
+\qquad
+\text{feltételi függvény: } g(x,y)=x+y;
+\qquad
+c=6.
+\]
+
+\[
+\text{Szingularitás feltétele: } 
+\frac{\partial g}{\partial x}=0,\ \frac{\partial g}{\partial y}=0.
+\]
+
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}0\\0\end{pmatrix}
+\ \text{megoldás-e?}
+\qquad
+x=y=0 \Rightarrow x+y=0\ne 6
+\Rightarrow \text{nem megoldás.}
+\]
+
+\[
+\partial_1 f=2x,\quad \partial_2 f=2y,\quad
+\partial_1 g=1,\quad \partial_2 g=1.
+\]
+
+\[
+\nabla f=\lambda \nabla g
+\quad\Longrightarrow\quad
+2x=\lambda\cdot 1,\qquad 2y=\lambda\cdot 1
+\]
+
+\[
+2x=2y
+\quad\Longrightarrow\quad
+x=y.
+\]
+
+\[
+x+y=6
+\quad\Longrightarrow\quad
+2x=6
+\quad\Longrightarrow\quad
+x=3,\ y=3.
+\]
+
+\[
+A(3,3)\ \text{pont a minimumhely,}\qquad
+f(3,3)=3^2+3^2=18\ \text{a minimumérték.}
+\qquad
+\text{Maximum nincs.}
+\]
+
+\[
+\textbf{Megoldások (min.):}
+\]
+
+\[
+\begin{array}{|c|c|}
+\hline
+\begin{pmatrix}x\\y\end{pmatrix} & \begin{pmatrix}3\\3\end{pmatrix} \\
+\hline
+f & 18 \\
+\hline
+\end{array}
+\]
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Lagrange.png}
+    \caption{Az $x^2+y^2$ egyenletű hiperboloid célfüggvény \textit{(piros kebab)}, és az $x+y=6$ egyenletű sík, korlátozó feltétel\textit{(világoskék)}, amelyek metszetének minimumpontja $(3,3)=18$ \textit{(sötétkék)}. (Forrás: GeoGebra)}
+\end{figure}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{Lagrange_felulnezet.png}
+    \caption{A hiperboloid vízszintes metszete és annak felülnézeti ábrája a $z=18$ pontban. Láthathjuk, ahogy a zöld korlátozó feltétel egy pontban érinti a célfüggvényt. Ez egyben a minimum is. (Forrás: GeoGebra)}
+\end{figure}
+
+
+\end{enumerate}
+
+
+\clearpage
+
+\section{Kidolgozott vizsgák}
+\subsection{2020}
+{\large
+\begin{enumerate}
+\item Feladat
+
+Számítsuk ki az alábbi integrálokat:
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item $\int \frac{3+x}{3+x^2}\,dx$
+\item $\int \frac{1}{\sin^4 x}\,dx$
+\item $\int \frac{1}{\sin^6 x}\,dx$
+\end{enumerate}
+
+\item Feladat
+
+Számítsuk ki az alábbi improprius integrált:
+
+\[
+\int_{1}^{\infty} \frac{1}{3+x^2}\,dx.
+\]
+
+\item Feladat
+
+Határozzuk meg az
+\[
+f(x)=\sqrt{e^{2x}-1}-\arctan\sqrt{e^{2x}-1}, \quad x\in[0,2]
+\]
+függvény ívhosszát!
+
+\item Feladat
+
+Legyenek $f:\mathbb{R}^2\to\mathbb{R}^2$ és $g:\mathbb{R}^2\to\mathbb{R}^3$ azon függvények, amelyekre
+\[
+f(x_1,x_2)=
+\begin{pmatrix}
+\sin^2(x_1\cdot x_2)\\
+x_2\cdot \cos^2 x_1
+\end{pmatrix}
+\qquad \text{és} \qquad
+g(y_1,y_2)=
+\begin{pmatrix}
+y_1^2-y_1y_2\\
+\dfrac{y_1}{y_2}\\
+y_2\\
+\ln(y_1y_2)
+\end{pmatrix}.
+\]
+
+Számoljuk ki a $g\circ f:\mathbb{R}^2\to\mathbb{R}^3$ kompozíciófüggvény a deriváltját az $\left(\frac{\pi}{6},1\right)$ pontban.
+
+\item Feladat
+
+Tekintsük a következő $f:\mathbb{R}^3\to\mathbb{R}$ függvényt:
+\[
+f(x,y,z)=z^4-4xy+4y^2+4yz+z^4
+\]
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item Írjuk fel a függvény érintőjét az $(2,2,2)$ pontban.
+\item Hol és milyen típusú lokális szélsőértéke van a függvénynek?
+\end{enumerate}
+
+\item Feladat
+
+Oldjuk meg az alábbi egyenlőségekkel korlátozott feltételes szélsőérték-feladatot:
+\[
+\begin{cases}
+x^2+y^2 \to \min \\
+x^2-4xy+y^2=6
+\end{cases}
+\]
+
+\end{enumerate}
+}
+
+\subsection*{Megoldások}
+
+\begin{enumerate}
+\item 
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item 
+
+Tagonként:
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{3+x}{3+x^2}\,dx
+&= \int \frac{3}{3+x^2}\,dx + \int \frac{x}{3+x^2}\,dx
+\end{align*}
+
+
+Az első tag integrálása $(t=\frac{x}{\sqrt{3}}$ helyettesítéssel):
+
+
+\begin{align*}
+\int \frac{3}{3+x^2}\,dx
+&= 3\int \frac{1}{3+x^2}\,dx \\
+&= 3\int \frac{1}{1+\frac{x^2}{3}}\cdot\frac{1}{3}\,dx \\
+&= \frac{1}{\sqrt{3}}\int \frac{1}{1+t^2}\,\sqrt{3}\,dt \\
+&= \frac{\sqrt{3}}{3}\arctan(t)\Big|_{t=\frac{x}{\sqrt{3}}} \\
+&= \frac{\sqrt{3}}{3}\arctan\!\left(\frac{x}{\sqrt{3}}\right)
+\end{align*}
+
+A második tag integrálása:
+
+
+\begin{align*}
+\int \frac{x}{3+x^2}\,dx
+&= \frac{1}{2}\int \frac{2x}{3+x^2}\,dx \\
+&= \frac{1}{2}\left[\ln\left|3+x^2\right|\right]
+\end{align*}
+
+Végeredmény:
+
+
+\begin{align*}
+\int \frac{3+x}{3+x^2}\,dx
+&= \boxed{\frac{\sqrt{3}}{3}\arctan\!\left(\frac{x}{\sqrt{3}}\right)
++ \frac{1}{2}\ln\left|3+x^2\right| + C}
+\end{align*}
+
+\item 
+
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{\sin^4 x}\,dx
+\end{align*}
+
+Alkalmazott helyettesítés: $t=\cot x \Rightarrow dt=-\frac{1}{\sin^2 x}\,dx$
+
+\textit{Felhasználva, hogy $1+\ctg^2 x=\frac{1}{\sin^2 x}$:}
+
+\begin{align*}
+\int \frac{1}{\sin^2 x}\cdot \frac{1}{\sin^2 x}\,dx
+&= \int (1+\ctg^2 x)\cdot \frac{1}{\sin^2 x}\,dx \\
+\int (1+t^2)\cdot (-1)\,dt
+&= \int (-1-t^2)\,dt \\
+&= \left[-t-\frac{t^3}{3}\right] \\
+&= \left[-\ctg x-\frac{\ctg^3 x}{3}\right]
+\end{align*}
+
+Végeredmény:
+
+\begin{align*}
+\int \frac{1}{\sin^4 x}\,dx
+&= \boxed{\left[\ctg x-\frac{\ctg^3 x}{3}\right]}
+\end{align*}
+
+\item
+
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{\sin^6 x}\,dx
+\end{align*}
+
+Helyettesítés ugyanez: $t=\ctg x \Rightarrow dt=-\frac{1}{\sin^2 x}\,dx$
+
+
+\begin{align*}
+\int \frac{1}{\sin^4 x}\cdot \frac{1}{\sin^2 x}\,dx
+&= \int \left(\frac{1}{\sin^2 x}\right)^2\cdot \frac{1}{\sin^2 x}\,dx \\
+&= \int (1+\ctg^2 x)^2\cdot \frac{1}{\sin^2 x}\,dx \\
+\int (1+t^2)^2\cdot (-1)\,dt
+&= \int -(1+2t^2+t^4)\,dt \\
+&= -\left[t+\frac{2t^3}{3}+\frac{t^5}{5}\right] \\
+&= -\left[\ctg x+\frac{2\ctg^3 x}{3}+\frac{\ctg^5 x}{5}\right]
+\end{align*}
+
+Végeredmény:
+
+\begin{align*}
+\int \frac{1}{\sin^6 x}\,dx
+&= \boxed{\left[\ctg x-\frac{2\ctg^3 x}{3}-\frac{\ctg^5 x}{5}\right]}
+\end{align*}
+
+\end{enumerate}
+
+\item 
+
+\setcounter{equation}{0}
+\begin{align*}
+\int \frac{1}{3+x^2}\,dx
+&= \left[\frac{\sqrt{3}}{3}\arctan\left(\frac{x}{\sqrt{3}}\right)\right] \qquad (\text{volt } \rightarrow \text{1/a feladat})
+\end{align*}
+
+\begin{align*}
+\int_{1}^{\infty} \frac{1}{3+x^2}\,dx
+&= \left[\frac{\sqrt{3}}{3}\arctan\left(\frac{x}{\sqrt{3}}\right)\right]_{1}^{\infty} \\
+&= \frac{\sqrt{3}}{3}\cdot \lim_{x\to\infty}\left(\arctan\left(\frac{x}{\sqrt{3}}\right)\right)
+- \frac{\sqrt{3}}{3}\cdot \arctan\left(\frac{1}{\sqrt{3}}\right) \\
+&= \frac{\sqrt{3}}{3}\cdot \left(\frac{\pi}{2}-\frac{\pi}{6}\right) \qquad (\text{itt: } \lim_{x\to\infty}\arctan(x)=\frac{\pi}{2}) \\
+&= \boxed{\frac{\pi}{3\sqrt{3}}}
+\end{align*}
+
+\item 
+\setcounter{equation}{0}
+\begin{enumerate}[label=\Roman*., leftmargin=2em]
+
+\item \textbf{Ívhossz:}
+
+\begin{align*}
+L &= \int_{a}^{b}\sqrt{1+\left(f'(x)\right)^2}\,dx
+\qquad a=0,\quad b=2
+\end{align*}
+
+\item \textbf{$f'(x)$:}
+
+\begin{align*}
+f'(x)
+&= \frac{1}{2\sqrt{e^{2x}-1}}\cdot 2e^{2x}
+-\frac{1}{1+\left(e^{2x}-1\right)}\cdot \frac{e^{2x}}{\sqrt{e^{2x}-1}}
+\\
+&= \frac{e^{2x}}{\sqrt{e^{2x}-1}}
+-\frac{1}{e^{2x}}\cdot \frac{e^{2x}}{\sqrt{e^{2x}-1}}
+\\
+&= \frac{e^{2x}-1}{\sqrt{e^{2x}-1}}
+= \sqrt{e^{2x}-1}
+\end{align*}
+
+\item \textbf{$(f'(x))^2+1:$}
+
+\begin{align*}
+\left(f'(x)\right)^2+1
+&= \left(\sqrt{e^{2x}-1}\right)^2+1
+= e^{2x}-1+1
+= e^{2x}
+\end{align*}
+
+\item \textbf{Behelyettesítés:}
+
+\begin{align*}
+L
+&= \int_{0}^{2}\sqrt{e^{2x}}\,dx
+= \int_{0}^{2} e^{x}\,dx
+= \left[e^{x}\right]_{0}^{2}
+= e^{2}-e^{0}
+= \boxed{e^{2}-1}
+\qquad (\text{itt: }\sqrt{e^{2x}}=e^{x})
+\end{align*}
+
+\end{enumerate}
+
+\item 
+
+\setcounter{equation}{0}
+\noindent $f:\mathbb{R}^2\to\mathbb{R}^2 \qquad g:\mathbb{R}^2\to\mathbb{R}^3$
+
+\[
+f(x_1,x_2)=
+\begin{pmatrix}
+\sin^2(x_1 x_2)\\
+x_2\cos^2 x_1
+\end{pmatrix},
+\qquad
+g(y_1,y_2)=
+\begin{pmatrix}
+y_1^2-y_1y_2\\
+\dfrac{y_1}{y_2}\\
+\ln(y_1y_2)
+\end{pmatrix}
+\]
+
+\[
+g\circ f:\mathbb{R}^2\to\mathbb{R}^3
+\qquad
+\left(\frac{\pi}{6},1\right)\text{-ben}
+\]
+
+\noindent \textbf{Láncszabály:}
+\[
+D(g\circ f)(a)=Dg(f(a))\cdot Df(a)
+\]
+
+\begin{align*}
+f\!\left(\frac{\pi}{6},1\right)
+&=
+\begin{pmatrix}
+\frac{1}{4}\\[2pt]
+\frac{3}{4}
+\end{pmatrix},
+\qquad
+a=\left(\frac{\pi}{6},1\right)
+\end{align*}
+
+\noindent \textbf{Jacobi-mátrix:}
+
+\[
+Df(x_1,x_2)=
+\begin{pmatrix}
+x_2\sin(2x_1x_2) & x_1\sin(2x_1x_2)\\
+-x_2\sin(2x_1) & \cos^2 x_1
+\end{pmatrix}
+\]
+
+\[
+Df(a)=
+\begin{pmatrix}
+\frac{\sqrt{3}}{2} & \frac{\pi\sqrt{3}}{12}\\[4pt]
+-\frac{\sqrt{3}}{2} & \frac{3}{4}
+\end{pmatrix}
+\]
+
+\[
+Dg(y_1,y_2)=
+\begin{pmatrix}
+2y_1-y_2 & -y_1\\[4pt]
+\dfrac{1}{y_2} & -\dfrac{y_1}{y_2^2}\\[8pt]
+\dfrac{1}{y_1} & \dfrac{1}{y_2}
+\end{pmatrix}
+\]
+
+\[
+Dg\!\left(\frac{1}{4},\frac{3}{4}\right)=
+\begin{pmatrix}
+-\frac{1}{4} & -\frac{1}{4}\\[4pt]
+\frac{4}{3} & -\frac{4}{9}\\[4pt]
+4 & \frac{4}{3}
+\end{pmatrix}
+\]
+
+\noindent \textbf{Végeredmény:}
+
+\[
+(g\circ f)'(a)=
+\begin{pmatrix}
+-\frac{1}{4} & -\frac{1}{4}\\[4pt]
+\frac{4}{3} & -\frac{4}{9}\\[4pt]
+4 & \frac{4}{3}
+\end{pmatrix}
+\begin{pmatrix}
+\frac{\sqrt{3}}{2} & \frac{\pi\sqrt{3}}{12}\\[4pt]
+-\frac{\sqrt{3}}{2} & \frac{3}{4}
+\end{pmatrix}
+=
+\boxed{\begin{pmatrix}
+0 & -\frac{\pi\sqrt{3}}{48}-\frac{3}{16}\\[8pt]
+\frac{8\sqrt{3}}{3} & \frac{\pi\sqrt{3}}{9}-\frac{1}{3}\\[8pt]
+\frac{4\sqrt{3}}{3} & \frac{\pi\sqrt{3}}{3}+1
+\end{pmatrix}}
+\]
+
+\item 
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item Érintősík $(2,2,2)$-ben
+
+\[
+f(x,y,z)=x^4-4xy+4y^2+4yz+z^4
+\]
+
+\[
+\nabla f(x,y,z)=
+\begin{pmatrix}
+4x^3-4y\\
+-4x+8y+4z\\
+4y+4z^3
+\end{pmatrix}
+\]
+
+\[
+\nabla f(2,2,2)=
+\begin{pmatrix}
+24\\
+16\\
+40
+\end{pmatrix},
+\qquad
+f(2,2,2)=48
+\]
+
+\textbf{Az érintősík egyenlete:}
+
+\begin{align*}
+w = 48 + 24(x-2) + 16(y-2) + 40(z-2) \\
+24x + 16y + 40z - w = 112 \\
+\boxed{3x + 2y + 5z - \frac{w}{8} = 14}
+\end{align*}
+
+
+\item Lokális szélsőértékek
+
+\textbf{Tudjuk:}
+\[
+\partial_1 f=4x^3-4y,\qquad
+\partial_2 f=-4x+8y+4z,\qquad
+\partial_3 f=4y+4z^3
+\]
+
+\textbf{Hesse-mátrix:}
+\[
+H(x,y,z)=
+\begin{pmatrix}
+12x^2 & -4 & 0\\
+-4 & 8 & 4\\
+0 & 4 & 12z^2
+\end{pmatrix}
+\]
+
+\textbf{Stacionárius pontok:}
+
+\[
+\begin{cases}
+4x^3-4y=0 \Rightarrow x^3=y \\
+-4x+8y+4z=0 \Rightarrow -x+2y+z=0 \\
+4y+4z^3=0 \Rightarrow y=-z^3
+\end{cases}
+\]
+
+\textbf{Megoldások:}
+
+\[
+(-1,-1,1),\qquad
+(1,1,-1),\qquad
+(0,0,0)
+\]
+
+\textbf{Az első két pont vizsgálata:}
+
+\[
+H(-1,-1,1)=
+\begin{pmatrix}
+12 & -4 & 0\\
+-4 & 8 & 4\\
+0 & 4 & 12
+\end{pmatrix}
+\]
+
+\[
+\text{első sarokfőminor}=12>0,\qquad
+\text{második sarokfőminor}=80>0,\qquad
+\det H=8>0
+\]
+
+Minden főminor pozitív $\Rightarrow$ pozitív definit $\Rightarrow$ \textbf{Szigorú lokális minimuma}
+az $f$-nek a $(-1,-1,1)$ és $(1,1,-1)$ pontokban.
+
+\vspace{1em}
+
+\textbf{A harmadik pont vizsgálata:}
+
+\[
+H(0,0,0)=
+\begin{pmatrix}
+0 & -4 & 0\\
+-4 & 8 & 4\\
+0 & 4 & 0
+\end{pmatrix}
+\]
+
+\[
+\text{első sarokfőminor}=0,\qquad
+\text{második sarokfőminor}=-16<0
+\]
+
+Indefinit mátrix $\Rightarrow$ \textbf{nyeregpont}.
+
+\vspace{1em}
+
+\textit{Megjegyzés a sajátértékekről:}
+
+\[
+\lambda_1=8+\sqrt{128}>0,\qquad
+\lambda_2=0,\qquad
+\lambda_3=8-\sqrt{128}<0
+\]
+
+Ellentétes előjelű sajátértékek $\Rightarrow$ indefinit.
+
+\end{enumerate}
+
+\item 
+
+\[
+\begin{cases}
+x^2+y^2 \to \min \\
+x^2-4xy+y^2=6
+\end{cases}
+\]
+
+
+Egy lehetséges megoldás: $\begin{pmatrix}\sqrt{6}\\0\end{pmatrix}$ $\Rightarrow$ nemüres halmaz
+
+A célfüggvény a vektorhosszúság négyzete
+
+A feltételi halmaz körlapba eső része kompakt (korlátos és zárt)
+
+Így az $x^2-4xy+y^2=6$ egyenletű halmaz nemüres, kompakt, biztosan létezik megoldás
+
+\[
+f(x,y)=x^2+y^2;\qquad g(x,y)=x^2-4xy+y^2;\ c=6
+\]
+
+Szingularitás feltétele: $2x-4y=0;\ -4x+2y=0$
+
+\[
+\begin{pmatrix}x\\y\end{pmatrix}
+=
+\begin{pmatrix}0\\0\end{pmatrix}
+\qquad \text{megoldás-e?}
+\]
+
+$x=y=0;\ x^2-4xy+y^2=6\neq 0$: nem megoldás
+
+\[
+\partial_1 f=2x,\quad \partial_2 f=2y,\quad \partial_1 g=2x-4y,\quad \partial_2 g=-4x+2y
+\]
+
+\[
+2x=\lambda(2x-4y)\ /\ -4x+2y
+\qquad \text{és} \qquad
+2y=\lambda(-4x+2y)\ /\ 2x-4y
+\]
+
+\[
+2x(-4x+2y)=2y(2x-4y)
+\]
+
+\[
+x^2-4xy+y^2=6 \quad (\text{feltételi függvény})
+\]
+
+\[
+-8x^2+4xy=4xy-8y^2 \Rightarrow -8x^2=-8y^2 \Rightarrow x^2=y^2
+\]
+
+I. eset: $x=y$:
+\[
+x^2-4x^2+x^2=6 \Rightarrow -2x^2=6 \Rightarrow x^2=-3
+\qquad (\text{nincs valós megoldás})
+\]
+
+II. eset: $(x=-y)$:
+\[
+x^2-4x(-x)+x^2=6 \Rightarrow 6x^2=6 \Rightarrow x^2=1 \Rightarrow x=\pm 1
+\]
+
+\textbf{Megoldások (min.)}
+
+\[
+\begin{array}{|c|c|}
+\hline
+\begin{pmatrix}x\\y\end{pmatrix} &
+\begin{pmatrix}1\\-1\end{pmatrix};\ \begin{pmatrix}-1\\1\end{pmatrix}
+\\ \hline
+f & 2;\ 2
+\\ \hline
+\end{array}
+\]
+
+\end{enumerate}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{agyhullam.jpg}
+    \caption{Átlagos Analízis II. szóbeli Kánnaival}
+\end{figure}
+
+
+
+
+\clearpage
+
+
+\subsection{2021}
+
+{\large
+
+\begin{enumerate}
+\item Feladat
+
+Számítsuk ki az alábbi integrálokat:
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item $\int \frac{1}{\sin^3 x}\,dx$
+\item $\int \frac{1}{\sin^6 x}\,dx$
+\end{enumerate}
+
+\item Feladat
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item Számítsuk ki az alábbi improprius integrált:
+\[
+\int_{0}^{\infty} \frac{x}{(x+1)\cdot(x^2+1)}\,dx.
+\]
+\item Konvergens-e az alábbi improprius integrál, válaszunkat indokoljuk:
+\[
+\int_{0}^{\infty} \frac{\sin^2 x}{x}\,dx.
+\]
+\end{enumerate}
+
+\item Feladat
+
+Határozzuk meg az
+\[
+f(x)=\sqrt{e^{2x}-1}-\arctan\sqrt{e^{2x}-1}, \quad x\in[0,2]
+\]
+függvény ívhosszát!
+
+\item Feladat
+
+Legyenek $f:\mathbb{R}^3\to\mathbb{R}^2$ és $g:\mathbb{R}^2\to\mathbb{R}^2$ azon függvények, amelyekre
+\[
+f(x,y,z)=
+\begin{pmatrix}
+x\cdot \sin^2 y\\
+\sin(y\cdot z)
+\end{pmatrix}
+\qquad \text{és} \qquad
+g(u,v)=
+\begin{pmatrix}
+\dfrac{u}{v}\\
+v\cdot \ln u
+\end{pmatrix}.
+\]
+
+Számoljuk ki a $g\circ f:\mathbb{R}^3\to\mathbb{R}^2$ kompozíciófüggvény a deriváltját az $\left(1,\frac{\pi}{5},2\right)$ pontban.
+
+\item Feladat
+
+Tekintsük a következő $f:\mathbb{R}^3\to\mathbb{R}$ függvényt:
+\[
+f(x,y,z)=x^4+y^2+2y^2+z^2+2xz+2yz
+\]
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item Írjuk fel a függvény érintőhipersíkját az $(2,2,2)$ pontban.
+\item Hol és milyen típusú lokális szélsőértéke van a függvénynek?
+\end{enumerate}
+
+\item Feladat
+
+Oldjuk meg az alábbi egyenlőséggel korlátozott feltételes szélsőérték-feladatot:
+\[
+\begin{cases}
+x^2+y^2 \to \min \\
+x^2+16xy+y^2=5
+\end{cases}
+\]
+
+
+\end{enumerate}
+}
+
+\subsection*{Megoldás}
+
+\begin{enumerate}
+\item 
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item 
+
+\setcounter{equation}{0}
+\begin{align*}
+\frac{1}{\sin x}
+&= \frac{1+\tan^2\frac{x}{2}}{2\tan\frac{x}{2}}
+\Rightarrow
+\frac{1}{\sin^3 x}
+= \frac{\left(1+\tan^2\frac{x}{2}\right)^3}{\left(2\tan\frac{x}{2}\right)^3}
+\end{align*}
+
+Helyettesítés: 
+$t=\tan\frac{x}{2},\quad 
+x=2\arctan t,\quad 
+dx=\frac{2}{1+t^2}\,dt$
+
+\begin{align*}
+\int \frac{(1+t^2)^3}{8t^3}\cdot \frac{2}{1+t^2}\,dt
+&= \int \frac{(1+t^2)^2}{4t^3}\,dt
+= \int \frac{1+2t^2+t^4}{4t^3}\,dt
+\end{align*}
+
+\begin{align*}
+&= \int \left(\frac{1}{4t^3}+\frac{1}{2t}+\frac{t}{4}\right)\,dt \\
+&= \left[-\frac{1}{8t^2}+\frac{1}{2}\ln|t|+\frac{t^2}{8}\right]
+\Big|_{t=\tan\frac{x}{2}}
+\end{align*}
+
+Megoldás:
+
+\begin{align*}
+\int \frac{1}{\sin^3 x}\,dx
+&= \boxed{
+\left[
+-\frac{1}{8\tan^2\frac{x}{2}}
++\frac{1}{2}\ln\left|\tan\frac{x}{2}\right|
++\frac{\tan^2\frac{x}{2}}{8}
+\right]
++ C}
+\end{align*}
+
+
+
+\item 
+Volt (2020/1/C)
+
+\end{enumerate}
+
+\item 
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item 
+
+Parc. törtekre bontás:
+\setcounter{equation}{0}
+\begin{align*}
+\frac{x}{(x+1)(x^2+1)}
+&= \frac{A}{x+1}+\frac{Bx+C}{x^2+1} \\
+x
+&= A(x^2+1)+(Bx+C)(x+1) \\
+&= (A+B)x^2+(B+C)x+(A+C)
+\end{align*}
+
+\begin{align*}
+\text{I: } &A+B=0 \Rightarrow B=-A \\
+\text{II: } &B+C=1 \Rightarrow -A+C=1 \\
+\text{III: } &A+C=0 \Rightarrow C=-A
+\end{align*}
+
+\begin{align*}
+A&=-\frac{1}{2},\qquad B=\frac{1}{2},\qquad C=\frac{1}{2}
+\end{align*}
+
+\begin{align*}
+\frac{x}{(x+1)(x^2+1)}
+&= -\frac{1}{2(x+1)}+\frac{x+1}{2(x^2+1)}
+= \frac{1}{2}\left(-\frac{1}{x+1}+\frac{x}{x^2+1}+\frac{1}{x^2+1}\right)
+\end{align*}
+
+\begin{align*}
+\int_{0}^{\infty}\frac{x}{(x+1)(x^2+1)}\,dx
+&= \frac{1}{2}\int_{0}^{\infty}\left(-\frac{1}{x+1}+\frac{x}{x^2+1}+\frac{1}{x^2+1}\right)\,dx
+\qquad (\text{tagonként})
+\end{align*}
+
+\begin{align*}
+\int_{0}^{\infty}-\frac{1}{x+1}\,dx
+&= \left[-\ln|x+1|\right]_{0}^{\infty}
+\qquad (f'/f) \\
+\int_{0}^{\infty}\frac{x}{x^2+1}\,dx
+&= \left[\frac{1}{2}\ln|x^2+1|\right]_{0}^{\infty}
+\qquad (f'/f) \\
+\int_{0}^{\infty}\frac{1}{x^2+1}\,dx
+&= \left[\arctan(x)\right]_{0}^{\infty}
+\end{align*}
+
+itt előfordul a $-\infty+\infty$ $\Rightarrow$ átalakítanunk kell
+
+\begin{align*}
+&= \frac{1}{2}\left[-\ln|x+1|+\frac{1}{2}\ln|x^2+1|+\arctan(x)\right]_{0}^{\infty}
+\end{align*}
+
+ln-ek összevonása:
+
+\begin{align*}
+&= \frac{1}{2}\left[\ln\left(\frac{\sqrt{x^2+1}}{x+1}\right)+\arctan(x)\right]_{0}^{\infty}
+\end{align*}
+
+\begin{align*}
+\frac{1}{2}\lim_{x\to\infty}\ln\left(\frac{\sqrt{x^2+1}}{x+1}\right)
+&+\frac{1}{2}\lim_{x\to\infty}\arctan(x)
+-\frac{1}{2}\lim_{x\to 0}\ln\left(\frac{\sqrt{x^2+1}}{x+1}\right)
+-\frac{1}{2}\lim_{x\to 0}\arctan(x)
+\end{align*}
+
+Tudjuk:
+\[
+\lim_{x\to\infty}\ln\left(\frac{\sqrt{x^2+1}}{x+1}\right)=0
+\qquad \text{és} \qquad
+\lim_{x\to\infty}\arctan(x)=\frac{\pi}{2}
+\]
+
+Eredmény:
+\[
+\frac{1}{2}\left(0+\frac{\pi}{2}\right)-0=\boxed{\frac{\pi}{4}}
+\]
+
+
+\item 
+
+\textbf{Állítás (Dirichlet-féle tétel):}
+Legyen $f,g:[a,+\infty)\to\mathbb{R}$.
+$f$ folytonos, $\int_a^\infty f$ korlátos; 
+$g$ folytonos, differenciálható, $\lim_{x\to\infty}g(x)=0$, 
+és $g$ monoton fogyó.
+
+Ekkor
+\[
+\int_a^\infty f\cdot g
+\]
+improprius integrál konvergens.
+
+\vspace{1em}
+
+\setcounter{equation}{0}
+\[
+\sin^2 x=\frac{1-\cos 2x}{2}
+\]
+
+\begin{align*}
+\int_1^\infty \frac{\sin^2 x}{x}\,dx
+&=\int_1^\infty \frac{1-\cos 2x}{2x}\,dx \\
+&=\int_1^\infty \frac{1}{2x}\,dx
+-\int_1^\infty \frac{\cos 2x}{2x}\,dx
+\end{align*}
+
+Az
+\[
+\int_1^\infty \frac{\cos 2x}{2x}\,dx
+\]
+integrálra alkalmazzuk a Dirichlet-féle tételt.
+
+Legyen
+\[
+f(x)=\cos 2x, \qquad g(x)=\frac{1}{2x}.
+\]
+
+\[
+\lim_{x\to\infty}\frac{1}{2x}=0,
+\qquad
+\int \cos 2x\,dx=\left[\frac{\sin 2x}{2}\right],
+\]
+ami korlátos, mert
+\[
+\frac{\sin 2x}{2}\in\left[-\frac12,\frac12\right].
+\]
+
+Így
+\[
+\int_1^\infty f\cdot g
+=\int_1^\infty \frac{\cos 2x}{2x}\,dx
+\]
+konvergens.
+
+\vspace{1em}
+
+Viszont:
+
+\begin{align*}
+\int_1^\infty \frac{1}{2x}\,dx
+&=\left[\ln|x|\right]_1^\infty
+=\lim_{x\to\infty}\ln x
+-0
+=+\infty,
+\end{align*}
+
+tehát divergens improprius integrál.
+
+\vspace{1em}
+
+Így az
+\[
+\int_1^\infty \frac{\sin^2 x}{x}\,dx
+\]
+integrált egy konvergens és egy divergens részintegrál összegére bontottuk,
+aminek következtében az egész integrál szükségképpen
+\textbf{divergens}.
+
+
+\end{enumerate}
+
+\item
+Volt (2020/3)
+
+\item 
+
+\noindent $f:\mathbb{R}^3\to\mathbb{R}^2 \qquad g:\mathbb{R}^2\to\mathbb{R}^2$
+
+\[
+f(x,y,z)=
+\begin{pmatrix}
+x\cdot \sin^2(y)\\
+\sin(y\cdot z)
+\end{pmatrix},
+\qquad
+g(u,v)=
+\begin{pmatrix}
+\dfrac{u}{v}\\
+v\cdot \ln(u)
+\end{pmatrix}
+\]
+
+\[
+g\circ f:\mathbb{R}^3\to\mathbb{R}^2
+\qquad
+a=\left(1,\frac{\pi}{6},2\right)\text{-ben}
+\]
+
+\noindent \textbf{Láncszabály:} $D(g\circ f)(a)=Dg(f(a))\cdot Df(a)$
+
+\[
+f(a)=f\!\left(1,\frac{\pi}{6},2\right)=
+\begin{pmatrix}
+\frac{1}{4}\\[4pt]
+\frac{\sqrt{3}}{2}
+\end{pmatrix}
+\]
+
+\[
+Df(x,y,z)=
+\begin{pmatrix}
+\sin^2 y & 2x\sin y\cos y & 0\\
+0 & z\cos(yz) & y\cos(yz)
+\end{pmatrix}
+\]
+
+\[
+Df(a)=
+\begin{pmatrix}
+\frac{1}{4} & \frac{\sqrt{3}}{2} & 0\\[6pt]
+0 & 1 & \frac{\pi}{12}
+\end{pmatrix}
+\]
+
+\[
+Dg(u,v)=
+\begin{pmatrix}
+\dfrac{1}{v} & -\dfrac{u}{v^2}\\[8pt]
+\dfrac{v}{u} & \ln u
+\end{pmatrix}
+\]
+
+\[
+Dg(f(a))=
+\begin{pmatrix}
+\frac{2}{\sqrt{3}} & -\frac{1}{3}\\[8pt]
+2\sqrt{3} & -2\ln 2
+\end{pmatrix}
+\]
+
+\[
+D(g\circ f)(a)=
+\begin{pmatrix}
+\frac{2}{\sqrt{3}} & -\frac{1}{3}\\[8pt]
+2\sqrt{3} & -2\ln 2
+\end{pmatrix}
+\begin{pmatrix}
+\frac{1}{4} & \frac{\sqrt{3}}{2} & 0\\[6pt]
+0 & 1 & \frac{\pi}{12}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\frac{1}{2\sqrt{3}} & \frac{\sqrt{3}}{3}-\frac{1}{3} & -\frac{\pi}{36}\\[10pt]
+\frac{\sqrt{3}}{2} & 3-2\ln 2 & -\frac{\pi\ln 2}{6}
+\end{pmatrix}
+\]
+
+\item
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item Érintősík $f(2,2,2)$-ben
+
+\[
+f(x,y,z)=x^4+2xz+2y^2+2yz+z^2
+\]
+
+\[
+\begin{pmatrix}
+x\\y\\z
+\end{pmatrix}
+=
+\begin{pmatrix}
+2\\2\\2
+\end{pmatrix}
+\]
+
+\setcounter{equation}{0}
+\begin{align*}
+\partial_1 f(x,y,z) &= 4x^3+2z,\qquad (2,2,2)\text{-ben: }36 \\
+\partial_2 f(x,y,z) &= 4y+2z,\qquad (2,2,2)\text{-ben: }12 \\
+\partial_3 f(x,y,z) &= 2z+2x+2y,\qquad (2,2,2)\text{-ben: }12
+\end{align*}
+
+\[
+f(2,2,2)=44
+\]
+
+Az érintősík egyenlete:
+
+\begin{align*}
+w = 44+36(x-2)+12(y-2)+12(z-2) \\
+36x+12y+12z-w = 76 \qquad /:4 \\
+\boxed{9x+3y+3z-\frac{w}{4}=19}
+\end{align*}
+
+\item Lokális szélsőértékek
+
+\textit{Tudjuk:}
+\[
+\partial_1 f=4x^3+2z,\qquad
+\partial_2 f=4y+2z,\qquad
+\partial_3 f=2z+2x+2y
+\]
+
+\textbf{Hesse-mátrix ($3\times 3$-as mátrix):}
+\[
+H(x,y,z)=
+\begin{pmatrix}
+12x^2 & 0 & 2\\
+0 & 4 & 2\\
+2 & 2 & 2
+\end{pmatrix}
+\]
+
+\textbf{Stacionárius pontok:}
+
+\[
+\text{I: }4x^3+2z=0 \Rightarrow -2x^3=z
+\]
+\[
+\text{II: }4y+2z=0 \Rightarrow -\frac{1}{2}z=y
+\]
+\[
+\text{III: }2z+2x+2y=0
+\]
+
+\textbf{III-ba helyettesíteni:}
+\[
+2x+2x^3-4x^3=0
+\]
+
+\textbf{Megoldások:}
+\[
+x_1=1,\ x_2=-1,\ x_3=0
+\]
+\[
+y_1=1,\ y_2=-1,\ y_3=0
+\]
+\[
+z_1=-2,\ z_2=2,\ z_3=0
+\]
+
+\textbf{Stacionárius pontok:}
+\[
+(1,1,-2),\qquad (-1,-1,2),\qquad (0,0,0)
+\]
+
+\textbf{Az első és második stac. pont vizsgálata:}
+\[
+(1,1,-2)\ \text{és}\ (-1,-1,2)
+\]
+
+\[
+H(1,1,-2)=
+\begin{pmatrix}
+12 & 0 & 2\\
+0 & 4 & 2\\
+2 & 2 & 2
+\end{pmatrix}
+\]
+
+\[
+\text{első sarokfőminor}=12>0,\qquad
+\text{második sarokfőminor}=48>0,\qquad
+\det(H)=32>0
+\]
+
+Minden főminor pozitív $\Rightarrow$ \textbf{pozitív definit} $\Rightarrow$ \textbf{Szigorú lokális minimuma} van $f$-nek a $(1,1,-2)$ és $(-1,-1,2)$ pontokban.
+
+\vspace{1em}
+
+A harmadik pont vizsgálata:
+\[
+(0,0,0)
+\]
+
+\[
+H(0,0,0)=
+\begin{pmatrix}
+0 & 0 & 2\\
+0 & 4 & 2\\
+2 & 2 & 2
+\end{pmatrix}
+\]
+
+\[
+\text{első sarokfőminor}=0,\qquad
+\text{második sarokfőminor}=0,\qquad
+\det(H)=-16<0
+\]
+
+Mivel a determináns $<0$, a mátrix indefinit
+$\Rightarrow$ ez egy \textbf{nyeregpont}.
+
+\end{enumerate}
+
+\item 
+
+\[
+\begin{cases}
+x^2+y^2 \to \min \\
+x^2+16xy+y^2=5
+\end{cases}
+\]
+
+Egy lehetséges megoldás:
+\[
+\begin{pmatrix}
+\sqrt{5}\\
+0
+\end{pmatrix}
+\Rightarrow \text{nemüres halmaz}
+\]
+
+A célfüggvény a vektorhosszúság négyzete.
+
+A feltételi halmaz körlapba eső része kompakt (korlátos és zárt).
+
+Így az $x^2+16xy+y^2=5$ egyenletű halmaz nemüres, kompakt,
+biztosan létezik megoldás.
+
+\[
+f(x,y)=x^2+y^2,
+\qquad
+g(x,y)=x^2+16xy+y^2,
+\qquad
+c=5
+\]
+
+Szingularitás feltétele:
+\[
+2x+16y=0,
+\qquad
+16x+2y=0
+\]
+
+\[
+\begin{pmatrix}
+x\\
+y
+\end{pmatrix}
+=
+\begin{pmatrix}
+0\\
+0
+\end{pmatrix}
+\qquad \text{megoldás-e?}
+\]
+
+$x=y=0$, de $x^2+16xy+y^2=5\neq 0$,
+tehát nem megoldás.
+
+\[
+\partial_1 f=2x,\qquad
+\partial_2 f=2y,
+\qquad
+\partial_1 g=2x+16y,\qquad
+\partial_2 g=16x+2y
+\]
+
+\[
+2x=\lambda(2x+16y),
+\qquad
+2y=\lambda(16x+2y)
+\]
+
+\[
+2x(16x+2y)=2y(2x+16y)
+\]
+
+\[
+x^2+16xy+y^2=5
+\quad (\text{feltételi függvény})
+\]
+
+\[
+32x^2+4xy=4xy+32y^2
+\Rightarrow
+x^2=y^2
+\]
+
+\textbf{I. eset: } $x=y$
+
+\[
+x^2+16x^2+x^2=5
+\Rightarrow
+18x^2=5
+\Rightarrow
+x^2=\frac{5}{18}
+\Rightarrow
+x=\pm \sqrt{\frac{5}{18}}
+\]
+
+\textbf{II. eset: } $x=-y$
+
+\[
+x^2-16x^2+x^2=5
+\Rightarrow
+-14x^2=5
+\Rightarrow
+\text{nincs valós megoldás}
+\]
+
+\textbf{Megoldások (min.):}
+
+\[ \boxed{
+\left(
+\sqrt{\frac{5}{18}},
+\sqrt{\frac{5}{18}}
+\right),
+\qquad
+\left(
+-\sqrt{\frac{5}{18}},
+-\sqrt{\frac{5}{18}}
+\right)
+}\]
+
+\[ \boxed{
+f=
+\frac{5}{9},
+\qquad
+\frac{5}{9}
+}\]
+
+\end{enumerate}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{microwave.jpg}
+    \caption{GPME-sek az Analízis II. írásbeli után}
+\end{figure}
+
+
+
+\clearpage
+
+
+\subsection{2022}
+\begin{enumerate}
+\item
+
+\text Számítsuk ki az alábbi integrálokat:
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item 
+
+Volt 2020/1/B
+
+\item 
+
+\[
+\int \frac{1}{\sin^{5} x}\,dx
+\]
+
+\end{enumerate}
+
+
+\item
+Határozzuk meg az
+\[
+f(x)=\ln(\sin x),
+\qquad
+x\in\left[\frac{\pi}{3},\frac{\pi}{2}\right]
+\]
+függvény ívhosszát!
+
+\item
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item 
+
+Volt 2025/1/C
+
+\item 
+
+Volt 2021/2/B
+
+\end{enumerate}
+
+\item
+\[
+\text{Tekintsük a következő } f:\mathbb{R}^3 \to \mathbb{R} \text{ függvényt:}
+\]
+
+\[
+f(x,y,z)=x^4-xy+y^2+yz+z^4
+\]
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+\item Írjuk fel a függvény érintősíkjának az egyenletét az $(1,1,1)$ pontban.
+
+\item Hol és milyen típusú lokális szélsőértéke van a függvénynek?
+\end{enumerate}
+
+\item
+
+\[
+f:\mathbb{R}^3\to\mathbb{R}^2,
+\qquad
+g:\mathbb{R}^2\to\mathbb{R}^2
+\]
+
+\[
+f(x,y,z)=
+\begin{pmatrix}
+y\cdot \sin^2(x)\\
+\tan(x\cdot z)
+\end{pmatrix},
+\qquad
+g(u,v)=
+\begin{pmatrix}
+\ln u+\ln v\\
+\ln u-\ln v
+\end{pmatrix}
+\]
+Számoljuk ki a $g\circ f:\mathbb{R}^3\to\mathbb{R}^2$ kompozíciófüggvény deriváltját az $\left(\frac{\pi}{4},2,1\right)$ pontban.
+
+\item
+Oldjuk meg az alábbi egyenlőséggel korlátozott feltételes szélsőérték-feladatot:
+
+\[
+\begin{cases}
+x^2+y^2 \to \min \\
+x^2-4xy+y^2=3
+\end{cases}
+\]
+
+
+
+\end{enumerate}
+\clearpage
+
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+
+\begin{align*}
+\frac{1}{\sin x}
+&= \frac{1+\tan^2\frac{x}{2}}{2\tan\frac{x}{2}}
+\Rightarrow
+\frac{1}{\sin^5 x}
+= \frac{\left(1+\tan^2\frac{x}{2}\right)^5}{\left(2\tan\frac{x}{2}\right)^5}
+\end{align*}
+
+\begin{align*}
+\text{Helyettesítés: } t=\tan\frac{x}{2},
+\qquad
+x=2\arctan t,
+\qquad
+dx=\frac{2}{1+t^2}\,dt
+\end{align*}
+
+\begin{align*}
+\int \frac{(1+t^2)^5}{32t^5}\cdot \frac{2}{1+t^2}\,dt
+&= \int \frac{(1+t^2)^4}{16t^5}\,dt \\
+&= \int \frac{1+4t^2+6t^4+4t^6+t^8}{16t^5}\,dt
+\end{align*}
+
+\begin{align*}
+&= \frac{1}{16}\int \left(\frac{1}{t^5}+\frac{4}{t^3}+\frac{6}{t}+4t+t^3\right)\,dt
+\qquad \text{tagonként } f'/f
+\end{align*}
+
+\begin{align*}
+&= \frac{1}{16}\left[-\frac{1}{4t^4}-\frac{2}{t^2}+6\ln|t|+2t^2+\frac{t^4}{4}\right]
+\Bigg|_{t=\tan\frac{x}{2}}
+\end{align*}
+
+\begin{align*}
+\text{Megoldás: }\;
+\boxed{\left[
+-\frac{1}{64\tan^4\frac{x}{2}}
+-\frac{1}{8\tan^2\frac{x}{2}}
++\frac{3\ln\left|\tan\frac{x}{2}\right|}{8}
++\frac{\tan^2\frac{x}{2}}{8}
++\frac{\tan^4\frac{x}{2}}{64}
+\right]+C}
+\end{align*}
+
+
+\item
+
+\begin{align*}
+\textbf{I. } f'(x): \qquad
+\end{align*}
+\begin{align*}
+f'(x) &= \frac{1}{\sin x}\cdot \cos x
+= \cot x
+\end{align*}
+
+\begin{align*}
+\textbf{II. } (f'(x))^2+1: \qquad
+\end{align*}
+\begin{align*}
+(f'(x))^2+1
+&= \cot^2 x +1
+= \frac{1}{\sin^2 x}
+\end{align*}
+
+\begin{align*}
+\textbf{III. Behelyettesítés:}\qquad
+\end{align*}
+\begin{align*}
+\int_{\frac{\pi}{3}}^{\frac{\pi}{2}} \sqrt{\frac{1}{\sin^2 x}}\,dx
+&=
+\int_{\frac{\pi}{3}}^{\frac{\pi}{2}} \frac{1}{\sin x}\,dx \\
+&=
+\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}
+\frac{1}{2\sin\frac{x}{2}\cos\frac{x}{2}}\,dx \\
+&=
+\int_{\frac{\pi}{3}}^{\frac{\pi}{2}}
+\frac{1}{2\cos^2\frac{x}{2}}\cdot
+\frac{1}{\tan\frac{x}{2}}\,dx \\
+&=
+\left[\ln\!\tan\frac{x}{2}\right]_{\frac{\pi}{3}}^{\frac{\pi}{2}} \\
+&=
+0-\ln\!\left(\frac{1}{\sqrt{3}}\right)
+=
+\boxed{\frac{1}{2}\ln(3)}
+\end{align*}
+
+
+\item
+
+Korábban voltak
+
+\item
+
+\setcounter{equation}{0}
+
+\[
+f:\mathbb{R}^3\to\mathbb{R}^2,
+\qquad
+g:\mathbb{R}^2\to\mathbb{R}^2
+\]
+
+\[
+f(x,y,z)=
+\begin{pmatrix}
+y\cdot \sin^2(x)\\
+\tan(x\cdot z)
+\end{pmatrix},
+\qquad
+g(u,v)=
+\begin{pmatrix}
+\ln u+\ln v\\
+\ln u-\ln v
+\end{pmatrix}
+\]
+
+\[
+g\circ f:\mathbb{R}^3\to\mathbb{R}^2
+\qquad
+a=\left(\frac{\pi}{4},2,1\right)\text{-ben}
+\]
+
+\[
+\textbf{Láncszabály: }\;
+D(g\circ f)(a)=Dg(f(a))\cdot Df(a)
+\]
+
+\[
+f(a)=f\!\left(\frac{\pi}{4},2,1\right)=
+\begin{pmatrix}
+1\\
+1
+\end{pmatrix}
+\]
+
+\[
+Df(x,y,z)=
+\begin{pmatrix}
+\sin(2x)\cdot y & \sin^2(x) & 0\\
+\frac{1}{\cos^2(xz)}\cdot z & 0 & \frac{1}{\cos^2(xz)}\cdot x
+\end{pmatrix}
+\]
+
+\[
+Df(a)=
+\begin{pmatrix}
+2 & \frac{1}{2} & 0\\
+2 & 0 & \frac{\pi}{2}
+\end{pmatrix}
+\]
+
+\[
+Dg(u,v)=
+\begin{pmatrix}
+\frac{1}{u} & \frac{1}{v}\\
+\frac{1}{u} & -\frac{1}{v}
+\end{pmatrix}
+\]
+
+\[
+Dg(f(a))=
+\begin{pmatrix}
+1 & 1\\
+1 & -1
+\end{pmatrix}
+\]
+
+\[
+D(g\circ f)(a)=
+\begin{pmatrix}
+1 & 1\\
+1 & -1
+\end{pmatrix}
+\begin{pmatrix}
+2 & \frac{1}{2} & 0\\
+2 & 0 & \frac{\pi}{2}
+\end{pmatrix}
+=
+\boxed{
+\begin{pmatrix}
+4 & \frac{1}{2} & \frac{\pi}{2}\\
+0 & \frac{1}{2} & -\frac{\pi}{2}
+\end{pmatrix}}
+\]
+
+
+\item
+
+\[
+\ f:\mathbb{R}^3\to\mathbb{R}
+\qquad
+f(x,y,z)=x^4-xy+y^2+yz+z^4
+\]
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item Érintősík $f(1,1,1)$-ben
+
+\[
+\begin{pmatrix}
+x\\y\\z
+\end{pmatrix}
+=
+\begin{pmatrix}
+1\\1\\1
+\end{pmatrix}
+\]
+
+\begin{align*}
+\partial_1 f(x,y,z) &= 4x^3-y, \qquad (1,1,1)\text{-ben: }3 \\
+\partial_2 f(x,y,z) &= -x+2y+z, \qquad (1,1,1)\text{-ben: }2 \\
+\partial_3 f(x,y,z) &= y+4z^3, \qquad (1,1,1)\text{-ben: }5
+\end{align*}
+
+\[
+f(1,1,1)=4
+\]
+
+Az érintősík egyenlete:
+
+\begin{align*}
+w &= 4+3(x-1)+2(y-1)+5(z-1) \\
+\mathbf{3x+2y+5z-w} &= \mathbf{6}
+\end{align*}
+
+\item Lokális szélsőértékek
+
+\textbf{Tudjuk:}
+\[
+\partial_1 f=4x^3-y,
+\qquad
+\partial_2 f=-x+2y+z,
+\qquad
+\partial_3 f=y+4z^3
+\]
+
+\textbf{Hesse-mátrix ($3\times 3$-as mátrix):}
+\[
+H(x,y,z)=
+\begin{pmatrix}
+12x^2 & -1 & 0\\
+-1 & 2 & 1\\
+0 & 1 & 12z^2
+\end{pmatrix}
+\]
+
+\textbf{Stac. pontok:}
+\[
+\text{I: }4x^3-y=0 \Rightarrow y=4x^3
+\]
+\[
+\text{II: }-x+2y+z=0
+\]
+\[
+\text{III: }y+4z^3=0 \Rightarrow y=-4z^3=4x^3
+\]
+
+\textbf{II -- be helyettesíteni:}
+\[
+-x+8x^3-x=0
+\]
+
+\textbf{Megoldások:}
+\[
+x_1=\frac{1}{2},\quad x_2=-\frac{1}{2},\quad x_3=0
+\]
+\[
+y_1=\frac{1}{2},\quad y_2=-\frac{1}{2},\quad y_3=0
+\]
+\[
+z_1=-\frac{1}{2},\quad z_2=\frac{1}{2},\quad z_3=0
+\]
+
+\textbf{Stacionárius pontok:}
+\[
+\left(\frac{1}{2},\frac{1}{2},-\frac{1}{2}\right),\qquad
+\left(-\frac{1}{2},-\frac{1}{2},\frac{1}{2}\right),\qquad
+(0,0,0)
+\]
+
+\textbf{Az első és második stac. pont vizsgálata}
+
+\[
+\left(\frac{1}{2},\frac{1}{2},-\frac{1}{2}\right)
+\ \text{és a}\
+\left(-\frac{1}{2},-\frac{1}{2},\frac{1}{2}\right)
+\]
+
+\[
+H=
+\begin{pmatrix}
+3 & -1 & 0\\
+-1 & 2 & 1\\
+0 & 1 & 3
+\end{pmatrix}
+\Rightarrow
+\text{első sarokfőminor}>0,\ \text{második sarokfőminor}>0,\ \det(H)>0
+\]
+
+Minden főminor pozitív $\Rightarrow$ pozitív definit
+
+\[
+\Rightarrow\ \mathbf{Szigorú\ lokális\ minimuma}\ \text{van $f$-nek a}
+\left(\frac{1}{2},\frac{1}{2},-\frac{1}{2}\right);
+\left(-\frac{1}{2},-\frac{1}{2},\frac{1}{2}\right)
+\ \text{pontokban.}
+\]
+
+\vspace{1em}
+
+A harmadik pont vizsgálata
+
+\[
+(0,0,0)
+\]
+
+\[
+H=
+\begin{pmatrix}
+0 & -1 & 0\\
+-1 & 2 & 1\\
+0 & 1 & 0
+\end{pmatrix}
+\Rightarrow
+\text{első sarokfőminor}=0,\ \text{második sarokfőminor}<0,\ \det(H)>0
+\]
+
+Mivel az első sarokfőminor $=0$, a második sarokfőminor $<0$,
+a determináns $>0$, a mátrix indefinit
+$\Rightarrow$ Ez egy \textbf{nyeregpont}.
+
+\end{enumerate}
+
+\item
+
+\setcounter{equation}{0}
+
+\[
+\begin{cases}
+x^2+y^2 \to \min \\
+x^2-4xy+y^2=3
+\end{cases}
+\]
+
+Egy lehetséges megoldás:
+\[
+\begin{pmatrix}
+\sqrt{3}\\
+0
+\end{pmatrix}
+\Rightarrow \text{nemüres halmaz}
+\]
+
+A célfüggvény a vektorhosszúság négyzete.
+
+A feltételi halmaz korlátos és zárt, tehát kompakt,
+így biztosan létezik minimum.
+
+\[
+f(x,y)=x^2+y^2,
+\qquad
+g(x,y)=x^2-4xy+y^2,
+\qquad
+c=3
+\]
+
+Szingularitás feltétele:
+\[
+\nabla f=\lambda \nabla g
+\]
+
+\[
+2x=\lambda(2x-4y),
+\qquad
+2y=\lambda(-4x+2y)
+\]
+
+Vizsgáljuk:
+\[
+(x,y)=(0,0)\ ? 
+\]
+
+\[
+x=y=0
+\Rightarrow
+x^2-4xy+y^2=0\neq3
+\Rightarrow \text{nem megoldás}
+\]
+
+A két egyenletből:
+
+\[
+2x(-4x+2y)=2y(2x-4y)
+\]
+
+\[
+x^2-4xy+y^2=3
+\]
+
+Rendezve:
+
+\[
+8x^2+4xy=4xy+8y^2
+\Rightarrow
+x^2=y^2
+\]
+
+\textbf{I. eset: } $x=y$
+
+\[
+x^2-4x^2+x^2=3
+\Rightarrow
+-2x^2=3
+\Rightarrow
+x^2=-\frac{3}{2}
+\]
+
+Nincs valós megoldás.
+
+\textbf{II. eset: } $x=-y$
+
+\[
+x^2+4x^2+x^2=3
+\Rightarrow
+6x^2=3
+\Rightarrow
+x^2=\frac{1}{2}
+\Rightarrow
+x=\pm\frac{\sqrt{2}}{2}
+\]
+
+\[
+y=\mp\frac{\sqrt{2}}{2}
+\]
+
+Megoldások (minimum):
+
+\[
+\left(
+\frac{\sqrt{2}}{2},-\frac{\sqrt{2}}{2}
+\right),
+\qquad
+\left(
+-\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2}
+\right)
+\]
+
+\[
+f=\left(\frac{1}{2}+\frac{1}{2}\right)=1
+\]
+
+Tehát a minimum érték: \(\boxed{1}\).
+
+
+\end{enumerate}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=1\linewidth]{demok.jpg}
+    \caption{Kedves olvasó! Legyen szép napod! :)}
+\end{figure}
+
+
+
+\clearpage
+
+\subsection{2025}
+\begin{enumerate}
+\item
+Számítsuk ki az alábbi integrálokat:
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item 
+
+\[
+\int x \,\sin\!\left(\frac{\pi}{2}x\right)\,dx
+\]
+
+\item 
+
+\[
+\int_{0}^{\infty} \frac{\ln(1+x^2)}{x^2}\,dx
+\]
+
+
+
+\item 
+
+\[
+\int_{0}^{\infty} \frac{2x}{(x+1)(x^2+1)}\,dx
+\]
+
+
+
+\end{enumerate}
+
+\item
+
+Határozzuk meg az alábbi sorozathatárértéket:
+
+\[
+\lim_{n\to\infty}
+\left(
+\frac{1}{n^{2}}\cdot \sum_{k=1}^{n} k\cdot \sin\!\left(\frac{k\pi}{2n}\right)
+\right)
+\]
+
+
+\item
+
+Határozzuk meg a függvény ívhosszát az adott intervallumon:
+
+\[
+f(x)=\ln\!\left(x+\sqrt{x^{2}-1}\right),
+\qquad
+x\in[\sqrt{2},\sqrt{17}].
+\]
+
+
+\item
+
+Keressük meg az
+
+\[
+f:\mathbb{R}^3 \to \mathbb{R},
+\qquad
+f(x,y,z)=4x^3-2x^4+2xy+2xz+y^2+z^2.
+\]
+
+függvény stacionárius pontjait, és osztályozzuk őket lokális szélsőérték szempontjából!
+
+\item
+
+Oldjuk meg a
+
+\[
+\begin{cases}
+x^2+12xy \to \min/\max \\
+2x^2+y^2=34
+\end{cases}
+\]
+
+feltételes szélsőérték-feladatokat! Mennyi a feladatok értéke? (Miért biztos, hogy az optimális megoldásokat kaptuk meg?)
+
+\end{enumerate}
+\subsection*{Megoldások}
+\begin{enumerate}
+\item
+
+\begin{enumerate}[label=\alph*), leftmargin=2em]
+
+\item
+
+\begin{align*}
+\int x\sin\!\left(\frac{\pi}{2}x\right)\,dx
+\end{align*}
+
+\begin{align*}
+\text{Helyettesítés: }\;
+t=\frac{\pi}{2}x,
+\qquad
+x=\frac{2t}{\pi},
+\qquad
+\frac{dx}{dt}=\frac{2}{\pi}
+\end{align*}
+
+\begin{align*}
+\int x\sin\!\left(\frac{\pi}{2}x\right)\,dx
+&= \int \frac{2t}{\pi}\sin(t)\cdot \frac{2}{\pi}\,dt \\
+&= \int \sin(t)\cdot \frac{4t}{\pi^2}\,dt
+\end{align*}
+
+\begin{align*}
+\text{parciális integrálás: }\;
+g=\frac{4t}{\pi^2},
+\quad
+f'=\sin(t),
+\quad
+f=-\cos(t)
+\end{align*}
+
+\begin{align*}
+&= \left[\frac{4t}{\pi^2}\cdot(-\cos(t))\right]
++ \int \frac{4}{\pi^2}\cos(t)\,dt \\
+&= \left[\frac{4t}{\pi^2}\cdot(-\cos(t))+\frac{4\sin(t)}{\pi^2}\right]
+\Bigg|_{t=\frac{\pi}{2}x}
+\end{align*}
+
+\begin{align*}
+\text{Megoldás: }\;
+\boxed{\left[
+\frac{4}{\pi^2}\left(
+\frac{\pi}{2}x\cdot\bigl(-\cos\!\left(\tfrac{\pi}{2}x\right)\bigr)
++\sin\!\left(\tfrac{\pi}{2}x\right)
+\right)
+\right]+C}
+\end{align*}
+
+
+\item 
+
+\begin{align*}
+\int_{0}^{\infty}\frac{\ln(1+x^2)}{x^2}\,dx
+&= \int_{0}^{\infty} \ln(1+x^2)\cdot \frac{1}{x^2}\,dx
+\end{align*}
+
+\begin{align*}
+\text{parciális integrálás: }\;
+g=\ln(1+x^2),\quad f'=\frac{1}{x^2},\quad f=-\frac{1}{x}
+\end{align*}
+
+\begin{align*}
+&= \left[\left(-\frac{1}{x}\right)\ln(1+x^2)\right]_{0}^{\infty}
++ \int_{0}^{\infty}\frac{2x}{1+x^2}\cdot \frac{1}{x}\,dx
+\end{align*}
+
+\begin{align*}
+&= \left[\left(-\frac{1}{x}\right)\ln(1+x^2)\right]_{0}^{\infty}
++ \int_{0}^{\infty}\frac{2}{1+x^2}\,dx
+\end{align*}
+
+\begin{align*}
+&= \left[\left(-\frac{1}{x}\right)\ln(1+x^2)\right]_{0}^{\infty}
++ \left[2\arctan(x)\right]_{0}^{\infty}
+\end{align*}
+
+\begin{align*}
+&= \left[\left(-\frac{1}{x}\right)\ln(1+x^2)+2\arctan(x)\right]_{0}^{\infty}
+= (0+\pi)-(0+0)=\boxed{\pi}
+\end{align*}
+
+
+\item 
+
+
+
+\[
+\text{Résztörtekre bontás:}\qquad
+\frac{2x}{(x+1)(x^2+1)}=\frac{A}{x+1}+\frac{Bx+C}{x^2+1}
+\]
+
+\[
+2x=A(x^2+1)+(Bx+C)(x+1)
+=(A+B)x^2+(B+C)x+(A+C)
+\]
+
+\[
+\begin{aligned}
+\text{I: }&A+B=0 \quad\Rightarrow\quad B=-A,\\
+\text{II: }&B+C=2 \quad\Rightarrow\quad -A+C=2,\\
+\text{III: }&A+C=0 \quad\Rightarrow\quad C=-A,
+\end{aligned}
+\qquad\Rightarrow\qquad
+A=-1,\ B=1,\ C=1.
+\]
+
+\[
+\frac{2x}{(x+1)(x^2+1)}=
+-\frac{1}{x+1}+\frac{x+1}{x^2+1}
+=-\frac{1}{x+1}+\frac{x}{x^2+1}+\frac{1}{x^2+1}
+\]
+
+\[
+\int_{0}^{\infty}\frac{2x}{(x+1)(x^2+1)}\,dx
+=
+\int_{0}^{\infty}\left(
+-\frac{1}{x+1}+\frac{x}{x^2+1}+\frac{1}{x^2+1}
+\right)\,dx
+\]
+
+\[
+\int_{0}^{\infty}-\frac{1}{x+1}\,dx
+=
+\left[-\ln|x+1|\right]_{0}^{\infty}
+\qquad (f'/f)
+\]
+
+\[
+\int_{0}^{\infty}\frac{x}{x^2+1}\,dx
+=
+\left[\frac{1}{2}\ln|x^2+1|\right]_{0}^{\infty}
+\qquad (f'/f)
+\]
+
+\[
+\int_{0}^{\infty}\frac{1}{x^2+1}\,dx
+=
+\left[\arctan x\right]_{0}^{\infty}
+\]
+
+\[
+\Rightarrow\ 
+\int_{0}^{\infty}\left(
+-\frac{1}{x+1}+\frac{x}{x^2+1}+\frac{1}{x^2+1}
+\right)\,dx
+=
+\left[
+-\ln|x+1|+\frac12\ln|x^2+1|+\arctan x
+\right]_{0}^{\infty}
+\]
+
+\[
+\ln\text{-ek összevonása:}\qquad
+-\ln(x+1)+\frac12\ln(x^2+1)
+=
+\ln\!\left(\frac{\sqrt{x^2+1}}{x+1}\right)
+\]
+
+\[
+\left[
+\ln\!\left(\frac{\sqrt{x^2+1}}{x+1}\right)+\arctan x
+\right]_{0}^{\infty}
+=\] \\
+\[
+\lim_{x\to\infty}\ln\!\left(\frac{\sqrt{x^2+1}}{x+1}\right)
++\lim_{x\to\infty}\arctan x
+-\ln\!\left(\frac{\sqrt{0^2+1}}{0+1}\right)
+-\arctan 0
+\]
+
+\[
+\text{Tudjuk: }\ 
+\lim_{x\to\infty}\ln\!\left(\frac{\sqrt{x^2+1}}{x+1}\right)=0,
+\qquad
+\lim_{x\to\infty}\arctan x=\frac{\pi}{2}.
+\]
+
+\[
+\Rightarrow\ \text{Eredmény:}\qquad
+0+\frac{\pi}{2}-0=\boxed{\frac{\pi}{2}}
+\]
+
+
+
+
+\end{enumerate}
+
+\item
+
+A definíció szerint, ha egy $f(x)$ függvény folytonos a $[0,1]$ intervallumon, akkor az
+intervallumot $n$ egyenlő részre osztva a függvényértékek összegének határértéke megadja a
+határozott integrált:
+
+Ezen van mit alakítani. Legyen
+\[
+x:=\frac{k}{n},\qquad \text{így } k=xn,\qquad x\in\left[\frac{1}{n},1\right],
+\qquad \frac{k\pi}{n}=\frac{\pi}{2}x.
+\]
+
+\[
+\frac{1}{n^2}\sum_{k=1}^{n} k\sin\!\left(\frac{\pi}{2}\cdot\frac{k}{n}\right)
+=
+\frac{1}{n}\sum_{k=1}^{n}\frac{k}{n}\sin\!\left(\frac{\pi}{2}\cdot\frac{k}{n}\right)
+=
+\frac{1}{n}\sum_{k=1}^{n}x\sin\!\left(\frac{\pi}{2}x\right),
+\]
+ami egy Riemann-összeg:
+
+\[
+\lim_{n\to\infty}\left(\frac{1}{n^2}\sum_{k=1}^{n} f\!\left(\frac{k}{n}\right)\,k\right)
+=
+\int_{0}^{1} x\sin\!\left(\frac{\pi}{2}x\right)\,dx,
+\qquad \text{ahol } h=\frac{k}{n}.
+\]
+
+A fenti összeg tehát az
+\[
+f(x)=x\sin\!\left(\frac{\pi}{2}x\right)
+\]
+függvény Riemann-összege a $[0,1]$-en.
+Mivel $f(x)$ $[0,1]$-en szigorúan monoton növő, ezért alsó Riemann-összeg.
+
+\[
+\int_{0}^{1} x\sin\!\left(\frac{\pi}{2}x\right)\,dx
+=
+\left.\,-\frac{4}{\pi^2}\left(\sin\frac{\pi}{2}x-0\right)\right|_{0}^{1}
+=
+-\frac{4}{\pi^2}\,(1-0)
+=
+\boxed{\frac{4}{\pi^2}}
+\]
+
+\item
+\[
+\quad
+f(x)=\ln\!\left(x+\sqrt{x^2-1}\right),
+\qquad
+x\in[\sqrt{2},\sqrt{17}]
+\]
+
+\[
+\text{Ívhossz: }\quad
+L=\int_a^b \sqrt{1+(f'(x))^2}\,dx,
+\qquad
+a=\sqrt{2},\ b=\sqrt{17}.
+\]
+
+\begin{enumerate}[label=\Roman*., leftmargin=2em]
+
+\item $f'(x):$
+
+\[
+f'(x)=
+\frac{1}{x+\sqrt{x^2-1}}
+\left(1+\frac{x}{\sqrt{x^2-1}}\right)
+=
+\frac{1}{x+\sqrt{x^2-1}}
+\cdot
+\frac{x+\sqrt{x^2-1}}{\sqrt{x^2-1}}
+=
+\frac{1}{\sqrt{x^2-1}}.
+\]
+
+\item $(f'(x))^2+1:$
+
+\[
+(f'(x))^2+1
+=
+\frac{1}{x^2-1}+1
+=
+\frac{x^2}{x^2-1}.
+\]
+
+\item Behelyettesítés:
+\[
+L
+=
+\int_{\sqrt{2}}^{\sqrt{17}}
+\sqrt{\frac{x^2}{x^2-1}}\,dx
+=
+\int_{\sqrt{2}}^{\sqrt{17}}
+\frac{x}{\sqrt{x^2-1}}\,dx.
+\]
+
+\[
+t=\sqrt{x^2-1}
+\quad\Rightarrow\quad
+x=\sqrt{t^2+1},
+\qquad
+dx=\frac{t}{\sqrt{t^2+1}}\,dt.
+\]
+
+\[
+x=\sqrt{2}\Rightarrow t=1,
+\qquad
+x=\sqrt{17}\Rightarrow t=4.
+\]
+
+\[
+L
+=
+\int_{1}^{4}
+\frac{\sqrt{t^2+1}}{t}
+\cdot
+\frac{t}{\sqrt{t^2+1}}\,dt
+=
+\int_{1}^{4}1\,dt
+=
+4-1
+=
+\boxed{3}.
+\]
+\end{enumerate}
+
+\item
+
+\[
+\quad f:\mathbb{R}^3\to\mathbb{R},\qquad
+f(x,y,z)=4x^3-2x^4+2xy+2xz+y^2+z^2
+\]
+
+\[
+\textbf{Lokális szélsőértékek}
+\]
+
+\[
+\partial_1 f = 12x^2-8x^3+2y+2z,\qquad
+\partial_2 f = 2x+2y,\qquad
+\partial_3 f = 2x+2z.
+\]
+
+\[
+\textbf{Hesse-mátrix (}3\times 3\textbf{):}\qquad
+f''(x,y,z)=
+\begin{pmatrix}
+24x-24x^2 & 2 & 2\\
+2 & 2 & 0\\
+2 & 0 & 2
+\end{pmatrix}.
+\]
+
+\[
+\textbf{Stacionárius pontok:}
+\quad
+\begin{cases}
+12x^2-8x^3+2y+2z=0,\\
+2x+2y=0,\\
+2x+2z=0.
+\end{cases}
+\]
+
+\[
+2x+2y=0\Rightarrow y=-x,\qquad
+2x+2z=0\Rightarrow z=-x
+\quad\Rightarrow\quad y=z,\ x=-y=-z.
+\]
+
+\[
+12x^2-8x^3+2(-x)+2(-x)=0
+\quad\Rightarrow\quad
+12x^2-8x^3-4x=0
+\]
+
+\[
+4x\bigl(3x-2x^2-1\bigr)=0
+\quad\Rightarrow\quad
+x=0\ \ \text{vagy}\ \ 2x^2-3x+1=0
+\]
+
+\[
+2x^2-3x+1=(2x-1)(x-1)=0
+\quad\Rightarrow\quad
+x\in\left\{0,\frac12,1\right\}.
+\]
+
+\[
+(x,y,z)=\left(0,0,0\right),\quad
+\left(\frac12,-\frac12,-\frac12\right),\quad
+(1,-1,-1).
+\]
+
+\[
+\textbf{Stacionárius pontok:}\qquad
+\begin{pmatrix}\frac12\\-\frac12\\-\frac12\end{pmatrix},
+\ \begin{pmatrix}-1\\1\\-1\end{pmatrix},
+\ \begin{pmatrix}0\\0\\0\end{pmatrix}.
+\]
+
+\bigskip
+
+\[
+\textbf{Az első és harmadik stacionárius pont vizsgálata:}\qquad
+\begin{pmatrix}\frac12\\-\frac12\\-\frac12\end{pmatrix}
+\ \text{és}\ 
+\begin{pmatrix}0\\0\\0\end{pmatrix}
+\]
+
+\[
+f''(0,0,0)=
+\begin{pmatrix}
+0 & 2 & 2\\
+2 & 2 & 0\\
+2 & 0 & 2
+\end{pmatrix},
+\qquad
+f''\!\left(\frac12,-\frac12,-\frac12\right)=
+\begin{pmatrix}
+0 & 2 & 2\\
+2 & 2 & 0\\
+2 & 0 & 2
+\end{pmatrix}.
+\]
+
+\[
+\Delta_1=0,\qquad
+\Delta_2=\det\begin{pmatrix}0&2\\2&2\end{pmatrix}=-4<0,
+\qquad
+\det(f'')=
+\det\begin{pmatrix}
+0 & 2 & 2\\
+2 & 2 & 0\\
+2 & 0 & 2
+\end{pmatrix}=-8<0.
+\]
+
+\[
+\det(f'')<0 \ \Rightarrow\ f'' \text{ indefinit}
+\ \Rightarrow\ \textbf{nyeregpont} \text{ van } f\text{-nek a }
+\begin{pmatrix}\frac12\\-\frac12\\-\frac12\end{pmatrix}
+\text{ és }
+\begin{pmatrix}0\\0\\0\end{pmatrix}
+\text{ pontokban.}
+\]
+
+\bigskip
+
+\[
+\textbf{A második pont vizsgálata:}\qquad
+\begin{pmatrix}-1\\1\\-1\end{pmatrix}
+\]
+
+\[
+f''(1,-1,-1)=
+\begin{pmatrix}
+6 & 2 & 2\\
+2 & 2 & 0\\
+2 & 0 & 2
+\end{pmatrix}.
+\]
+
+\[
+\Delta_1=6>0,\qquad
+\Delta_2=\det\begin{pmatrix}6&2\\2&2\end{pmatrix}=12-4=8>0,
+\qquad
+\Delta_3=\det\begin{pmatrix}
+6 & 2 & 2\\
+2 & 2 & 0\\
+2 & 0 & 2
+\end{pmatrix}=8>0.
+\]
+
+\[
+\Delta_1>0,\ \Delta_2>0,\ \Delta_3>0
+\ \Rightarrow\ f'' \text{ pozitív definit} \Rightarrow
+\]
+
+\[
+\Rightarrow\ \textbf{szigorúan lokális minimuma van } f\text{-nek a }
+\begin{pmatrix}-1\\1\\-1\end{pmatrix}
+\text{ pontban.}
+\]
+
+\item
+
+\[
+\quad
+\begin{cases}
+x^2+12xy \to \min/\max\\
+2x^2+y^2=34
+\end{cases}
+\]
+
+Egy lehetséges megoldás:
+\[
+\begin{pmatrix}\sqrt{34}\\0\end{pmatrix}
+\quad\Rightarrow\quad
+\text{nemüres halmaz.}
+\]
+
+A feltételi halmaz kompakt (korlátos és zárt), mivel
+\[
+2x^2+y^2=34
+\]
+egy ellipszis, tehát a Weierstrass-tétel szerint létezik minimum és maximum.
+
+\medskip
+
+\[
+f(x,y)=x^2+12xy,\qquad
+g(x,y)=2x^2+y^2,\qquad c=34.
+\]
+
+\[
+\partial_1 f=2x+12y,\qquad
+\partial_2 f=12x,
+\]
+\[
+\partial_1 g=4x,\qquad
+\partial_2 g=2y.
+\]
+
+Szingularitás:
+\[
+4x=0,\qquad 2y=0
+\Rightarrow (0,0),
+\]
+de
+\[
+2x^2+y^2\ne34
+\Rightarrow \text{nem megoldás.}
+\]
+
+\medskip
+
+Lagrange:
+\[
+2x+12y=\lambda(4x),\qquad
+12x=\lambda(2y).
+\]
+
+\[
+\frac{2x+12y}{4x}=\frac{12x}{2y}
+\]
+
+\[
+(2x+12y)2y=12x\cdot4x
+\]
+
+\[
+4xy+24y^2=48x^2
+\]
+
+\[
+12x^2-xy-6y^2=0.
+\]
+
+Osszuk $y^2$-tel, $t=\frac{x}{y}$:
+\[
+12t^2-t-6=0.
+\]
+
+\[
+t_1=\frac34,\qquad
+t_2=-\frac23.
+\]
+
+\[
+12\Bigl(t-\frac34\Bigr)\Bigl(t+\frac23\Bigr)=0.
+\]
+
+\medskip
+
+\textbf{I. } $x=\frac34y$.
+
+Behelyettesítés a feltételbe:
+\[
+2\Bigl(\frac34y\Bigr)^2+y^2=34
+\]
+
+\[
+2\frac{9}{16}y^2+y^2=34
+\]
+
+\[
+\frac{18}{16}y^2+y^2=34
+\Rightarrow
+\frac{34}{16}y^2=34
+\Rightarrow
+y=\pm4.
+\]
+
+\[
+x=\pm3.
+\]
+
+Pontok:
+\[
+(3,4),\quad(-3,-4).
+\]
+
+\medskip
+
+\textbf{II. } $x=-\frac23y$.
+
+\[
+2\Bigl(\frac{4}{9}y^2\Bigr)+y^2=34
+\]
+
+\[
+\frac{8}{9}y^2+y^2=34
+\Rightarrow
+\frac{17}{9}y^2=34
+\Rightarrow
+y=\pm3\sqrt2.
+\]
+
+\[
+x=\mp2\sqrt2.
+\]
+
+Pontok:
+\[
+(-2\sqrt2,3\sqrt2),\quad
+(2\sqrt2,-3\sqrt2).
+\]
+
+\medskip
+
+\textbf{Függvényértékek:}
+
+\[
+f(3,4)=9+144=153,
+\quad
+f(-3,-4)=153,
+\]
+
+\[
+f(-2\sqrt2,3\sqrt2)=-136,
+\quad
+f(2\sqrt2,-3\sqrt2)=-136.
+\]
+
+\[
+\boxed{\text{Maximum: }153}
+\]
+
+\[
+\boxed{\text{Minimum: }-136}
+\]
+
+\end{enumerate}
+
+\clearpage
+
+\section{Extra feladatok, az igazán bátraknak}
+\subsection*{Feladatok}
+
+\begin{enumerate}
+\item
+\[
+\int_{0}^{1}\frac{1}{\sqrt{x^2+x}}\,dx
+\]
+
+
+\item
+\[
+\begin{cases}
+x^2+xy-2y \to \min/\max \\
+|x|,|y|\le 3
+\end{cases}
+\]
+
+
+\item
+\[
+\int_{0}^{2\pi} \sin(kx)\sin(lx)\,dx,
+\qquad k,l\in \mathbb{Z}
+\]
+
+
+\item
+\[
+\int_{0}^{\infty} x^{n} e^{-x^{2}}\,dx
+\quad \text{konvergens-e?}
+\]
+
+
+\item
+\[
+\ f:\mathbb{R}^2\to\mathbb{R},
+\qquad
+f(x,y)=\frac{x}{1+|x|+y^2}
+\ \text{a sík mely pontjaiban Fréchet-deriválható?}
+\]
+
+
+
+\end{enumerate}
+
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.7\linewidth]{holesheet.jpg}
+    \caption{A fejed a fenti feladatok láttán}
+\end{figure}
+
+
+\subsection*{Megoldások}
+
+\begin{enumerate}
+\item
+A feladat azt sugallja, hogy integrálhelyettesítést kell alkalmazni (gyök a nevezőben).
+A nagy kérdés az, hogy mit helyettesítünk be. $(x=t$ valamely fv-transzformáltja$)$
+Célunk eltüntetni a nevezőben lévő gyököt.
+\[
+\sqrt{x^2+x}=\sqrt{x(x+1)}=\sqrt{x}\cdot\sqrt{x+1}
+\]
+Ami már látszik az az, hogy $x=(valami\ t)^2$ kell,
+hogy legyen. No de $|t|\cdot\sqrt{t^2+1}$, a másik gyökös tényező még mindig ott van. Valami
+olyan függvény kéne, amire $t^2+1=valami^2$. A ctg függvény jó választás lehet, mivel
+\[
+\operatorname{ctg}^2 t+1=\frac{1}{\sin^2 t}
+\]
+Emiatt
+\[
+x=\operatorname{ctg}^2 t \text{ helyettesítést kell alkalmazni}
+\]
+
+\[
+\text{Ekkor }\sqrt{x^2+x}=\frac{\cos t}{\sin^2 t}
+\text{ és } \frac{dx}{dt}=\frac{-2\cos t}{\sin^3 t}
+\]
+
+Az új határátmenetek:
+\[
+x=0 \Rightarrow t=\frac{\pi}{2},
+\qquad
+x=1 \Rightarrow t=\frac{\pi}{4}
+\]
+
+\[
+\int_{\pi/2}^{\pi/4}
+\frac{\sin^2 t}{\cos t}\cdot
+\frac{-2\cos t}{\sin^3 t}\,dt
+=
+-2\int_{\pi/2}^{\pi/4}\frac{1}{\sin t}\,dt
+=
+2\int_{\pi/4}^{\pi/2}\frac{1}{\sin t}\,dt
+\]
+
+Az $\frac{1}{\sin t}$ primitív függvénye $\ln|\operatorname{tg}(t/2)|$
+
+\[
+\left[
+2\ln\left|\operatorname{tg}\frac{t}{2}\right|
+\right]_{\pi/4}^{\pi/2}
+=
+2\ln\!\left(\operatorname{tg}\frac{\pi}{4}\right)
+-
+2\ln\!\left(\operatorname{tg}\frac{\pi}{8}\right)
+=
+2\ln(1)-2\ln(\sqrt2-1)
+=
+\boxed{-2\ln(\sqrt2-1)}
+\]
+
+\item
+
+Nézzük meg a korlátokat
+
+\[
+|x|\le 3 \Rightarrow x\in[-3;3]\ \ (x\ \text{tengely})
+\]
+\[
+|y|\le 3 \Rightarrow y\in[-3;3]\ \ (y\ \text{tengely})
+\]
+
+Ha ez a 2 feltétel egyszerre teljesül, akkor egy 6x6-os négyzetet kapunk (feltételi halmaz),
+aminek az oldalai (a korlátok figyelembevételével) az alábbi egyenletek segítségével
+határozhatók meg.
+
+\[
+x=-3;\ x=3;\ y=-3;\ y=3
+\]
+
+Nézzük meg, van-e belső ponti megoldás
+
+\[
+f_x' = 2x+y=0
+\]
+\[
+f_y' = x-2=0
+\]
+
+\[
+x=2;\ y=-4
+\]
+
+No de $|-4|>3$ miatt ez nem valós megoldás, nem a feltételi halmaz (négyzet) eleme
+
+\vspace{6mm}
+
+Vizsgáljuk meg külön-külön a négyzet oldalait
+
+\[
+\text{I.}\ x=3;\ y\in[-3;3];
+\]
+\[
+f(3,y)=9+3y-2y=9+y
+\]
+Ez egy lineáris, monoton növő függvény, a szélsőértékek a sarkokban lesznek
+\[
+a\ \text{maximumot ott, ahol } a\ \text{legnagyobb: } f(3,3)=12,
+\]
+\[
+a\ \text{minimumot, ahol } a\ \text{legkisebb: } f(3,-3)=6
+\]
+
+\[
+\text{II.}\ x=-3;\ y\in[-3;3];
+\]
+\[
+f(-3,y)=9-3y-2y=9-5y
+\]
+Ez egy lineáris, monoton fogyó függvény, a szélsőértékek a sarkokban lesznek
+\[
+a\ \text{maximumot ott, ahol } a\ \text{legkisebb: } f(-3,-3)=24,
+\]
+\[
+a\ \text{minimumot, ahol } a\ \text{legnagyobb: } f(-3,3)=-6
+\]
+
+\[
+\text{III.}\ y=3;\ x\in[-3;3];
+\]
+\[
+f(x,3)=x^2+2x-6
+\]
+\[
+f_x' = 2x+3=0;\qquad x=-1{,}5;\ y=-8{,}25
+\]
+
+\[
+\text{IV.}\ y=-3;\ x\in[-3;3];
+\]
+\[
+f(x,-3)=x^2-2x-6
+\]
+\[
+f_x' = 2x-3=0;\qquad x=1{,}5;\ y=3{,}75
+\]
+
+\vspace{4mm}
+
+Összehasonlítva az eddig kapottakat:
+
+\[
+\boxed{\text{max. érték: } f(-3,-3)=24}
+\]
+
+\[
+\boxed{\text{min. érték: } f(-1{,}5,3)=-8{,}75}
+\]
+
+
+\item
+
+\textbf{1. eset: $k\ne l$}
+
+Ehhez használjuk az alábbi addíciós tételt
+
+\[
+\sin\alpha\sin\beta=\frac12\bigl[\cos(\alpha-\beta)-\cos(\alpha+\beta)\bigr]
+\]
+
+Alkalmazva az integrálra:
+
+\[
+\int_0^{2\pi}\sin(kx)\sin(lx)\,dx
+=
+\frac12\int_0^{2\pi}\bigl[\cos((k-l)x)-\cos((k+l)x)\bigr]dx
+\]
+
+Az integrálást tagonként elvégezve:
+
+\[
+\frac12
+\left[
+\frac{\sin((k-l)x)}{k-l}
+-
+\frac{\sin((k+l)x)}{k+l}
+\right]_0^{2\pi}
+=
+\frac12\bigl[(0-0)-(0-0)\bigr]
+=
+\boxed{\textbf{0}}
+\]
+
+\vspace{6mm}
+
+\textbf{2. eset: $k=l$}
+
+Ehhez a $\sin^2x=\frac{1-\cos(2x)}{2}$ összefüggést használjuk
+
+\[
+\int_0^{2\pi}\sin^2(kx)\,dx
+\]
+
+\[
+\int_0^{2\pi}\frac{1-\cos(2kx)}{2}\,dx
+=
+\frac12\int_0^{2\pi}1\,dx
+-
+\frac12\int_0^{2\pi}\cos(2kx)\,dx
+\]
+
+\[
+\frac12[x]_0^{2\pi}
+-
+\frac12\left[\frac{\sin(2kx)}{2k}\right]_0^{2\pi}
+\]
+
+\[
+\frac12(2\pi-0)
+-
+\frac12(0-0)
+=
+\boxed{\textbf{$\pi$}}
+\]
+
+
+\item
+
+Kell: Majoránskritérium
+
+\textbf{Tétel:} Legyenek $f,g:I\to\mathbb{R}$, lokálisan integrálható függvények; $|f|\le g$;
+\[
+\int_I g \ \textit{konvergens impropius integrál. Ekkor }\int_I f\ \textit{is konvergens, és }
+\left|\int_I f\right|\le \int_I g
+\]
+
+Jelen esetben olyan függvényt kéne találni, ami majorálja az $x^n e^{-x^2}$ függvényt, és amely
+impropius integrálja konvergens.
+
+
+\textit{\textbf{Tudjuk:}}
+
+\[
+\lim_{x\to\infty}x^{n+2}e^{-x^2}=0\ \forall n\in\mathbb{N}\ \text{rögzítettre}
+\]
+
+\[
+x^{n+2}e^{-x^2}\le 1\ \Rightarrow\ x^n e^{-x^2}\le \frac{1}{x^2}\ \ \forall n\in\mathbb{N}\text{-re}
+\]
+
+\[
+\int_1^{\infty}\frac{1}{x^2}\,dx=1
+\Rightarrow\ \textit{ez egy konvergens impropius integrál, amiből nevette következik,}
+\]
+\[
+\textit{hogy }\int_0^{\infty}x^n e^{-x^2}\,dx\ \textbf{is konvergens}
+\]
+
+\vspace{6mm}
+
+\textit{\textbf{\color{red}{ALTERNATÍV MEGOLDÁS (KIS ÍZELÍTŐ A VALÓSZÍNŰSÉGSZÁMÍTÁS KURZUSBÓL):}}}
+
+\vspace{2mm}
+
+A Gamma-függvény általános definíciója: (valószínűségszámításból importáljuk)
+
+\[
+\Gamma(n)=\int_0^{\infty}t^{n-1}e^{-t}\,dt
+\qquad n>0
+\]
+
+\vspace{8mm}
+
+Alkalmazzunk helyettesítést az eredeti integrálban:
+
+\[
+\text{Legyen } t=x^2\ x=\sqrt{t}\ \ dx/dt=\frac{1}{2\sqrt{t}}
+\]
+
+A határok nem változnak.
+
+\[
+\int_0^{\infty}x^n e^{-x^2}\,dx
+=
+\int_0^{\infty}(t^{1/2})^n e^{-t}\left(\frac12 t^{-1/2}\right)dt
+\]
+
+\[
+\int_0^{\infty}\frac12\,t^{n/2}t^{-1/2}e^{-t}\,dt
+=
+\frac12\int_0^{\infty}t^{\frac{n}{2}-\frac12}e^{-t}\,dt
+\]
+
+\[
+=\frac12\,\Gamma\!\left(\frac{n}{2}+\frac12\right)
+=
+\frac12\,\Gamma\!\left(\frac12(n+1)\right)
+\qquad \textit{ami szintén egy gamma függvény}
+\]
+
+\[
+\textit{majoránskritérium:}
+\]
+
+\[
+\forall n>0\text{-ra igaz, hogy }\Gamma(n)>\frac12\,\Gamma\!\left(\frac12(n+1)\right)
+\]
+
+\[
+\text{a gamma függvény konvergens, így annak transzformáltja is }\textbf{konvergens}
+\]
+
+
+\item
+
+\textbf{Definíció:} Legyen $f:X\to Y$, $a\in D_f$ tetszőleges. $f$ Fréchet-deriválható az $a$ pontban, ha létezik
+$A\in L(X,Y)$ és $r: D_f\to Y$ az $a$ helyen kisrendű $r$ függvény, hogy minden $x\in D_f$ esetén
+$f(x)-f(a)=A(x-a)+r(x)$. Ha f Fréchet-deriválható $a$-ban, akkor minden $v\in X$-re létezik
+$(d_v f)(a)=Av$ (iránymenti derivált).
+
+Legyen $x=a+h$
+
+\[
+f(a+h)-f(a)=A(h)+r(a+h)
+\]
+
+Tudjuk korábbról:
+\[
+\lim_{h\to 0}\frac{\|r(a+h)\|}{\|h\|}=0
+\]
+
+$f$ minden $(x,y)\in D_f$ pontban folytonos
+
+\bigskip
+
+\textbf{1. Lépés: A kritikus pontok azonosítása}
+
+Probléma: az $|x|$ miatt. Az abszolútérték függvény $x=0$ esetén nem deriválható, így itt kell a
+legkörültekintőbben lennünk.
+
+\begin{itemize}
+\item Ha $x\ne 0$: A függvény elemi függvények (polinom, abszolútérték, hányados)
+kompozíciója. Mivel $|x|$ deriválható, ha $x\ne 0$, a függvény \textbf{minden olyan pontban
+deriválható, ahol $x\ne 0$.}
+\end{itemize}
+
+\textbf{2. Lépés: Mi van, ha $x=0$?}
+
+Nézzük meg, mi történik egy tetszőleges $(0,y_0)$ pontban. A definíció szerinti az A lineáris
+leképezést a parciális deriváltak határoznák meg:
+
+\[
+A(h_x,h_y)=\frac{\partial f}{\partial x}h_x+\frac{\partial f}{\partial y}h_y
+\]
+
+\[
+f(0,y_0)=\frac{0}{1+0+y_0^2}=0, \text{ az y szerinti parciális derivált tehát 0.}
+\]
+
+Használjuk a különbségi hányados határértékét.
+
+\[
+\frac{\partial f}{\partial x}(0,y_0)=
+\lim_{h\to 0}\frac{f(h,y_0)-f(0,y_0)}{h}
+=
+\lim_{h\to 0}\frac{\frac{h}{1+|h|+y_0^2}-0}{h}
+=
+\lim_{h\to 0}\frac{1}{1+|h|+y_0^2}
+=
+\frac{1}{1+y_0^2}
+\]
+
+Mivel a határérték létezik és véges, az x szerinti parciális derivált létezik.
+
+\bigskip
+
+\textbf{3. Lépés: A Fréchet-feltétel ellenőrzése}
+
+Ahhoz, hogy differenciálható legyen, a definíció szerint a maradéktagnak (r) is teljesülnie
+kell. Legyenek $a=(0,y_0)$; $h=(h_x,h_y)$
+
+A Fréchet-feltétel:
+\[
+A(h_x,h_y)=\frac{1}{1+y_0^2}h_x
+\qquad
+(d_v f)(a)=Av \ \text{alapján}
+\]
+
+Azt kell vizsgálnunk, hogy:
+
+\[
+\lim_{(h_x,h_y)\to(0,0)}
+\frac{f(h_x,y_0+h_y)-f(0,y_0)-A(h_x,h_y)}{\sqrt{h_x^2+h_y^2}}
+=0
+\]
+
+Behelyettesítve:
+
+\[
+\lim_{(h_x,h_y)\to(0,0)}
+\frac{\frac{h_x}{1+|h_x|+(y_0+h_y)^2}-\frac{h_x}{1+y_0^2}}{\sqrt{h_x^2+h_y^2}}
+=0
+\]
+
+Ez kissé körülményes és hosszadalmas átalakítgatásos sorozata után, az azonos nagyságrend
+kritérium segítségével belátható, hogy igaz $\forall\ (0,y_0)$ pontra.
+
+\[
+\boxed{\text{A függvény az egész síkon ($\mathbb{R}^2$) mindenhol Fréchet-deriválható.}}
+\]
+
+\end{enumerate}
+
+
+
+
+
+\end{document}
